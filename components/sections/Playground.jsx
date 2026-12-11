@@ -1,22 +1,45 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { useLang } from "@/components/providers";
 import { GAMES, TOOLS, COUNT, CATALOG_BY_ID } from "@/lib/games";
-import GameCard from "@/components/playground/GameCard";
 import GameModal from "@/components/playground/GameModal";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 
+/** Baris list — tanpa kartrid: judul, deskripsi, hint, panah. */
+function Row({ item, onOpen, label }) {
+  return (
+    <li>
+      <button
+        type="button"
+        onClick={() => onOpen(item)}
+        className="group flex w-full items-center gap-4 border-b border-line-soft px-1 py-4 text-left"
+      >
+        <span className="min-w-0 flex-1">
+          <span className="block text-[1.05rem] font-semibold tracking-[-0.01em] text-ink transition-colors group-hover:text-accent">
+            {item.title}
+          </span>
+          <span className="mt-1 block text-[0.86rem] leading-relaxed text-muted">{item.desc}</span>
+        </span>
+        <span className="hidden shrink-0 text-[0.76rem] text-muted sm:block">{item.hint ?? item.kind}</span>
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line text-muted transition-colors group-hover:border-accent group-hover:text-accent">
+          <ArrowUpRight size={15} aria-hidden="true" />
+        </span>
+        <span className="sr-only">{label}</span>
+      </button>
+    </li>
+  );
+}
+
 /**
- * Playground: katalog kartrid. Sembilan game di atas, empat tool di bawah.
- * Semua dibuka di modal yang sama supaya tetap satu pengalaman.
+ * Playground — daftar baris: games & tools, satu modal buat semuanya.
  */
 export default function Playground() {
   const { t } = useLang();
   const [openId, setOpenId] = useState(null);
 
-  // Command palette / shortcut bisa langsung buka kartrid: cekael:play
   useEffect(() => {
     const onPlay = (event) => {
       const id = event?.detail?.id;
@@ -29,49 +52,32 @@ export default function Playground() {
   return (
     <section id="playground" className="section-shell">
       <SectionHeading
-        index="03"
         kicker={t("playground.kicker")}
         title={t("playground.title")}
         accent={t("playground.accent")}
         intro={t("playground.intro", { games: COUNT.games, tools: COUNT.tools })}
       />
 
-      {/* Games */}
-      <div className="mb-3 flex items-center justify-between gap-3">
+      <Reveal>
         <p className="mono-label">{t("playground.gamesHeading")}</p>
-        <p className="mono-label text-[0.58rem]">{COUNT.games} titles</p>
-      </div>
+        <ul className="mt-3 border-t border-line-soft">
+          {GAMES.map((item) => (
+            <Row key={item.id} item={item} onOpen={(entry) => setOpenId(entry.id)} label={t("playground.play")} />
+          ))}
+        </ul>
+      </Reveal>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {GAMES.map((item, i) => (
-          <Reveal key={item.id} delay={i * 45}>
-            <GameCard item={item} onOpen={(entry) => setOpenId(entry.id)} playLabel={t("playground.play")} />
-          </Reveal>
-        ))}
-      </div>
-
-      <p className="mt-4 max-w-2xl text-[0.78rem] leading-relaxed text-muted">
-        {t("playground.note")}
-      </p>
-
-      <div className="hairline my-10" />
-
-      {/* Tools */}
-      <div className="mb-3 flex items-center justify-between gap-3">
+      <Reveal delay={80} className="mt-10">
         <p className="mono-label">{t("playground.toolsHeading")}</p>
-        <p className="mono-label text-[0.58rem]">{COUNT.tools} tools</p>
-      </div>
+        <ul className="mt-3 border-t border-line-soft">
+          {TOOLS.map((item) => (
+            <Row key={item.id} item={item} onOpen={(entry) => setOpenId(entry.id)} label={t("playground.open")} />
+          ))}
+        </ul>
+      </Reveal>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        {TOOLS.map((item, i) => (
-          <Reveal key={item.id} delay={i * 45}>
-            <GameCard item={item} onOpen={(entry) => setOpenId(entry.id)} playLabel={t("playground.open")} />
-          </Reveal>
-        ))}
-      </div>
-
-      <p className="mt-4 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-muted">
-        {t("playground.allLocal")}
+      <p className="mt-6 text-[0.82rem] text-muted">
+        {t("playground.note")} · {t("playground.allLocal")}
       </p>
 
       <GameModal openId={openId} onClose={() => setOpenId(null)} />

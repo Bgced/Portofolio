@@ -8,6 +8,10 @@ import Stack from "@/components/sections/Stack";
 import Contact from "@/components/sections/Contact";
 import { MARQUEE_STATUS } from "@/lib/content";
 
+// Render per-request: HTML nggak boleh di-cache edge setahun penuh
+// (s-maxage=31536000) supaya tiap push langsung kelihatan tanpa purge cache.
+export const dynamic = "force-dynamic";
+
 export default function Page() {
   return (
     <>

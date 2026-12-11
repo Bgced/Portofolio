@@ -1,8 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { Mail, MessageCircle, X } from "lucide-react";
 import { QRCodeCanvas } from "qrcode.react";
+import SectionHeading from "@/components/ui/SectionHeading";
+import Reveal from "@/components/ui/Reveal";
+import ContactForm from "@/components/sections/ContactForm";
+import { PROFILE, SOCIALS } from "@/lib/content";
+import { useLang } from "@/components/providers";
+import { useToast } from "@/components/ui/ToastProvider";
+import CvButton from "@/components/chrome/CvButton";
 import {
   ArrowUpRight,
   Briefcase,
@@ -10,19 +17,8 @@ import {
   Check,
   Copy,
   GitBranch,
-  Mail,
-  MessageCircle,
   QrCode,
-  X,
 } from "lucide-react";
-import SectionHeading from "@/components/ui/SectionHeading";
-import Reveal from "@/components/ui/Reveal";
-import ContactForm from "@/components/sections/ContactForm";
-import { PROFILE, SOCIALS } from "@/lib/content";
-import { useLang } from "@/components/providers";
-import { useToast } from "@/components/ui/ToastProvider";
-import FloatingCard from "@/components/ui/FloatingCard";
-import CvButton from "@/components/chrome/CvButton";
 
 const ICONS = {
   mail: Mail,
@@ -39,12 +35,16 @@ const VCARD = [
   "FN:Cedric Kilian",
   "ORG:Universitas Negeri Yogyakarta",
   "TITLE:Front-End Developer",
-  "TEL;TYPE=CELL:+628972007113",
+  "TEL;TYPE=CELL:+628****7113",
   "EMAIL:cekaell3@gmail.com",
   "URL:https://cekael.vercel.app",
   "END:VCARD",
 ].join("\n");
 
+/**
+ * Contact — gaya editorial: alamat email besar sebagai jangkar, sosial
+ * bundar di baris, form di panel kanan. Tanpa kartu HUD.
+ */
 export default function Contact() {
   const [copied, setCopied] = useState(false);
   const [qrOpen, setQrOpen] = useState(false);
@@ -64,10 +64,7 @@ export default function Contact() {
     return () => window.removeEventListener("keydown", onKey);
   }, [qrOpen]);
 
-  const copyEmail = async (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-
+  const copyEmail = async () => {
     let ok = false;
     try {
       if (navigator.clipboard?.writeText) {
@@ -96,118 +93,99 @@ export default function Contact() {
     }
 
     if (!ok) {
-      toast({
-        title: en ? "Couldn't copy the email" : "Gagal nyalin email",
-        description: PROFILE.email,
-        variant: "error",
-      });
+      toast({ title: en ? "Couldn't copy the email" : "Gagal nyalin email", description: PROFILE.email, variant: "error" });
       return;
     }
     setCopied(true);
     clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => setCopied(false), 2200);
-    toast({
-      title: en ? "Email copied!" : "Email tersalin!",
-      description: PROFILE.email,
-      variant: "success",
-    });
+    toast({ title: en ? "Email copied!" : "Email tersalin!", description: PROFILE.email, variant: "success" });
   };
 
   return (
     <section id="contact" className="section-shell">
       <SectionHeading
-        index="06"
         kicker={t("contact.kicker")}
         title={t("contact.title")}
         accent={t("contact.accent")}
         intro={t("contact.intro")}
       />
 
-      <Reveal>
-      <FloatingCard glow surfaceClassName="card-surface--flush relative">
-        <div className="relative grid lg:grid-cols-[0.92fr_1.08fr]">
-          {/* kiri: direct + socials */}
-          <div className="flex flex-col p-5 sm:p-7 lg:p-9">
-            <p className="eyebrow">{t("contact.coin")}</p>
+      <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+        {/* kiri: ajakan + email besar + sosial */}
+        <Reveal>
+          <p className="text-[0.9rem] text-muted">{t("contact.coin")}</p>
 
-              <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-                <a href={`mailto:${PROFILE.email}`} className="btn btn-primary w-full sm:w-auto">
-                  <Mail size={15} aria-hidden="true" />
-                  {t("contact.send")}
-                </a>
+          <a
+            href={`mailto:${PROFILE.email}`}
+            className="mt-3 block break-all font-display text-[clamp(1.5rem,4vw,2.9rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink transition-colors hover:text-accent"
+          >
+            {PROFILE.email}
+          </a>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <a href={`mailto:${PROFILE.email}`} className="btn btn-primary">
+              <Mail size={15} aria-hidden="true" />
+              {t("contact.send")}
+            </a>
+            <a
+              href={`${PROFILE.whatsapp}?text=${encodeURIComponent(
+                en ? "Hi Cedric, I saw your portfolio and wanted to talk." : "Hi Cedric, aku lihat portfolio kamu dan mau ngobrol."
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-ghost"
+            >
+              <MessageCircle size={15} aria-hidden="true" />
+              WhatsApp
+            </a>
+          </div>
+
+          {/* sosial: lingkaran ikon */}
+          <div className="mt-8 flex flex-wrap gap-2.5">
+            {SOCIALS.map((social) => {
+              const Icon = ICONS[social.icon] ?? Mail;
+              const external = social.href.startsWith("http");
+              return (
                 <a
-                  href={`${PROFILE.whatsapp}?text=${encodeURIComponent(
-                    en ? "Hi Cedric, I saw your portfolio and wanted to talk." : "Hi Cedric, aku lihat portfolio kamu dan mau ngobrol."
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-ghost w-full sm:w-auto"
+                  key={social.label}
+                  href={social.href}
+                  aria-label={`${social.label} — ${social.value}`}
+                  title={`${social.label} · ${social.value}`}
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="social-circle"
                 >
-                  <MessageCircle size={15} aria-hidden="true" className="text-accent" />
-                  WhatsApp
+                  <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
                 </a>
-              </div>
+              );
+            })}
+          </div>
 
-              <div className="mt-3 flex flex-wrap gap-2">
-                <button type="button" onClick={copyEmail} aria-live="polite" className="btn btn-ghost !px-3 !py-2 !text-[0.74rem]">
-                  {copied ? <Check size={13} aria-hidden="true" className="text-ok" /> : <Copy size={13} aria-hidden="true" />}
-                  {copied ? (en ? "Copied!" : "Tersalin! ✅") : en ? "Copy email" : "Copy Email"}
-                </button>
-                <button type="button" onClick={() => setQrOpen(true)} className="btn btn-ghost !px-3 !py-2 !text-[0.74rem]">
-                  <QrCode size={13} aria-hidden="true" className="text-accent" />
-                  {en ? "Scan my contact QR" : "Scan QR Kontak"}
-                </button>
-                <CvButton en={en} className="btn btn-ghost !px-3 !py-2 !text-[0.74rem]" />
-              </div>
+          <div className="mt-8 flex flex-wrap gap-2.5 border-t border-line-soft pt-6">
+            <button type="button" onClick={copyEmail} aria-live="polite" className="btn btn-ghost !px-3.5 !py-2 !text-[0.78rem]">
+              {copied ? <Check size={13} aria-hidden="true" className="text-ok" /> : <Copy size={13} aria-hidden="true" />}
+              {copied ? (en ? "Copied!" : "Tersalin!") : en ? "Copy email" : "Copy email"}
+            </button>
+            <button type="button" onClick={() => setQrOpen(true)} className="btn btn-ghost !px-3.5 !py-2 !text-[0.78rem]">
+              <QrCode size={13} aria-hidden="true" />
+              {en ? "Scan my contact QR" : "Scan QR kontak"}
+            </button>
+            <CvButton en={en} className="btn btn-ghost !px-3.5 !py-2 !text-[0.78rem]" />
+          </div>
+        </Reveal>
 
-              <p className="mt-4 break-all font-mono text-[0.68rem] tracking-[0.04em] text-muted">{PROFILE.email}</p>
-
-              <ul className="mt-5 flex flex-col gap-1.5 border-t border-line-soft pt-4">
-                {SOCIALS.map((social) => {
-                  const Icon = ICONS[social.icon] ?? Mail;
-                  const external = social.href.startsWith("http");
-                  return (
-                    <li key={social.label}>
-                      <a
-                        href={social.href}
-                        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        className="group flex items-center gap-3 rounded-lg border border-transparent px-2 py-1.5 transition-colors hover:border-line-soft hover:bg-surface-2"
-                      >
-                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md border border-line-soft text-muted transition-colors group-hover:border-line group-hover:text-accent">
-                          <Icon size={13} aria-hidden="true" />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block font-mono text-[0.55rem] uppercase tracking-[0.18em] text-muted">
-                            {social.label}
-                          </span>
-                          <span className="block truncate text-[0.76rem] text-ink transition-colors group-hover:text-accent">
-                            {social.value}
-                          </span>
-                        </span>
-                        <ArrowUpRight
-                          size={12}
-                          aria-hidden="true"
-                          className="shrink-0 text-muted transition-colors group-hover:text-accent"
-                        />
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-
-            {/* kanan: form */}
-            <div className="border-t border-line-soft p-5 sm:p-7 lg:border-l lg:border-t-0 lg:p-9">
-              <ContactForm />
-            </div>
-        </div>
-      </FloatingCard>
-      </Reveal>
+        {/* kanan: form */}
+        <Reveal delay={80}>
+          <div className="rounded-[26px] border border-line-soft p-5 sm:p-7">
+            <ContactForm />
+          </div>
+        </Reveal>
+      </div>
 
       {/* modal QR kontak */}
       {qrOpen ? (
         <div
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-canvas p-4 "
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-canvas/85 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-label={en ? "Contact QR code" : "QR kontak Cekael"}
@@ -220,7 +198,7 @@ export default function Contact() {
               type="button"
               onClick={() => setQrOpen(false)}
               aria-label={en ? "Close QR" : "Tutup QR"}
-              className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-lg border border-line-soft text-muted transition-colors hover:border-line hover:text-ink"
+              className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full border border-line-soft text-muted transition-colors hover:border-line hover:text-ink"
             >
               <X size={14} aria-hidden="true" />
             </button>
@@ -233,19 +211,15 @@ export default function Contact() {
               <QRCodeCanvas value={VCARD} size={208} level="M" marginSize={4} bgColor="#FFFFFF" fgColor="#000000" />
             </div>
 
-            <p className="mt-3 font-mono text-[0.6rem] leading-relaxed text-muted">
+            <p className="mt-3 text-[0.78rem] leading-relaxed text-muted">
               {en ? "Scan with your phone camera to save the contact." : "Scan pakai kamera HP buat simpan kontaknya."}
             </p>
 
             <div className="mt-4 flex flex-col gap-2">
-              <Link href="/#playground" onClick={() => setQrOpen(false)} className="btn btn-primary w-full !py-2.5 !text-[0.76rem]">
-                <QrCode size={13} aria-hidden="true" />
-                {en ? "Open QR Studio" : "Buka QR Studio"}
-              </Link>
-              <a href={PROFILE.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-ghost w-full !py-2.5 !text-[0.76rem]">
-                <MessageCircle size={13} aria-hidden="true" className="text-accent" />
-                WhatsApp
-              </a>
+              <button type="button" onClick={() => setQrOpen(false)} className="btn btn-primary w-full !py-2.5 !text-[0.78rem]">
+                <ArrowUpRight size={13} aria-hidden="true" />
+                {en ? "Done" : "Selesai"}
+              </button>
             </div>
           </div>
         </div>

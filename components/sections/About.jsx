@@ -2,11 +2,9 @@
 
 import SectionHeading from "@/components/ui/SectionHeading";
 import PhotoSlideshow from "@/components/sections/PhotoSlideshow";
+import Reveal from "@/components/ui/Reveal";
 import { PROFILE } from "@/lib/content";
 import { useLang } from "@/components/providers";
-import TechArsenal from "@/components/sections/TechArsenal";
-import FloatingCard from "@/components/ui/FloatingCard";
-import Reveal from "@/components/ui/Reveal";
 
 const FACTS = [
   { labelKey: "about.focus", valueKey: "about.focusValue" },
@@ -21,85 +19,63 @@ const HOW = [
   { titleKey: "about.how3Title", bodyKey: "about.how3" },
 ];
 
-/* Susunan tetap: foto di kanan pada desktop, di atas pada mobile. */
-const PHOTO_POS = "order-1 lg:col-span-4 lg:order-2";
-const COPY_POS = "order-2 lg:col-span-8 lg:order-1";
-
+/**
+ * About — editorial: pernyataan besar + foto lebar, tanpa kartu.
+ * Kiri: copy & meta, kanan: slideshow foto.
+ */
 export default function About() {
   const { t } = useLang();
 
   return (
     <section id="about" className="section-shell">
       <SectionHeading
-        index="02"
         kicker={t("about.kicker")}
         title={t("about.title")}
         accent={t("about.accent")}
         intro={t("about.intro")}
       />
 
-      <div className="grid gap-4 sm:gap-5 lg:grid-cols-12">
-        {/* foto + identitas — pindah kiri/kanan */}
-        <Reveal className={`${PHOTO_POS} lg:sticky lg:top-24 lg:self-start`}>
-          <FloatingCard
-            className="mx-auto w-full max-w-[19rem] lg:mx-0"
-            surfaceClassName="card-surface--flush aspect-[4/5] w-full"
-          >
-            <div className="photo-frame group relative h-full w-full overflow-hidden">
-              <PhotoSlideshow />
-              {/* gradient scrim */}
-              <div aria-hidden="true" className="photo-scrim" />
-              {/* info overlay */}
-              <div className="absolute inset-x-0 bottom-0 p-4">
-                <p className="font-mono text-[0.56rem] uppercase tracking-[0.18em] text-accent-2">
-                  {t("about.available")}
-                </p>
-                <p className="mt-1 text-[1.05rem] font-semibold leading-tight text-ink">{PROFILE.name}</p>
-                <p className="mt-1 text-[0.76rem] text-muted">{PROFILE.role}</p>
+      <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
+        <Reveal>
+          <p className="max-w-[30ch] text-[clamp(1.4rem,2.6vw,2.15rem)] font-semibold leading-[1.3] tracking-[-0.025em] text-ink">
+            {t("about.p1")}
+          </p>
+          <p className="mt-6 max-w-[62ch] text-[0.98rem] leading-relaxed text-muted">{t("about.p2")}</p>
+          <p className="mt-3 max-w-[62ch] text-[0.98rem] leading-relaxed text-muted">{t("about.p3")}</p>
+
+          <dl className="mt-9 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line-soft pt-7 sm:grid-cols-4">
+            {FACTS.map((fact) => (
+              <div key={fact.labelKey}>
+                <dt className="text-[0.78rem] text-muted">{t(fact.labelKey)}</dt>
+                <dd className="mt-1.5 text-[0.95rem] font-medium leading-snug text-ink">
+                  {t(fact.valueKey)}
+                </dd>
               </div>
+            ))}
+          </dl>
+        </Reveal>
+
+        <Reveal delay={80}>
+          <div className="relative h-full min-h-[24rem] overflow-hidden rounded-[26px] border border-line-soft bg-canvas">
+            <PhotoSlideshow />
+            <div aria-hidden="true" className="photo-scrim" />
+            <div className="absolute inset-x-0 bottom-0 p-5">
+              <p className="text-[0.82rem] text-accent-2">{t("about.available")}</p>
+              <p className="mt-1 text-[1.15rem] font-semibold leading-tight text-ink">{PROFILE.name}</p>
+              <p className="mt-1 text-[0.85rem] text-muted">{PROFILE.role}</p>
             </div>
-          </FloatingCard>
+          </div>
         </Reveal>
+      </div>
 
-        {/* copy + facts */}
-        <Reveal delay={70} className={COPY_POS}>
-          <FloatingCard className="h-full" surfaceClassName="h-full">
-            <p className="text-[0.92rem] leading-relaxed text-ink">{t("about.p1")}</p>
-            <p className="mt-3 text-[0.88rem] leading-relaxed text-muted">{t("about.p2")}</p>
-            <p className="mt-3 text-[0.88rem] leading-relaxed text-muted">{t("about.p3")}</p>
-
-            <dl className="mt-5 divide-y divide-line border-t border-line">
-              {FACTS.map((fact) => (
-                <div key={fact.labelKey} className="flex items-baseline justify-between gap-4 py-2.5">
-                  <dt className="text-[0.82rem] text-muted">
-                    {t(fact.labelKey)}
-                  </dt>
-                  <dd className="text-right text-[0.8rem] font-medium text-ink">{t(fact.valueKey)}</dd>
-                </div>
-              ))}
-            </dl>
-          </FloatingCard>
-        </Reveal>
-
-        {/* cara kerja */}
-        <Reveal delay={120} className="lg:col-span-7">
-          <FloatingCard className="h-full" surfaceClassName="flex h-full flex-col">
-            <p className="mono-label">{t("about.workLabel")}</p>
-            <ul className="mt-3 flex flex-col gap-3">
-              {HOW.map((row) => (
-                <li key={row.titleKey} className="border-l border-line pl-3">
-                  <p className="text-[0.84rem] font-semibold text-ink">{t(row.titleKey)}</p>
-                  <p className="mt-0.5 text-[0.8rem] leading-relaxed text-muted">{t(row.bodyKey)}</p>
-                </li>
-              ))}
-            </ul>
-          </FloatingCard>
-        </Reveal>
-
-        {/* arsenal */}
-        <Reveal delay={160} className="lg:col-span-5">
-          <TechArsenal />
-        </Reveal>
+      {/* cara kerja */}
+      <div className="mt-14 grid gap-8 border-t border-line-soft pt-9 sm:grid-cols-3 sm:gap-10">
+        {HOW.map((row, index) => (
+          <Reveal key={row.titleKey} delay={index * 60}>
+            <p className="text-[1rem] font-semibold text-ink">{t(row.titleKey)}</p>
+            <p className="mt-2 text-[0.9rem] leading-relaxed text-muted">{t(row.bodyKey)}</p>
+          </Reveal>
+        ))}
       </div>
     </section>
   );
