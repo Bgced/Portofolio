@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, Search, X } from "lucide-react";
 import { NAV_LINKS, PROFILE, SECTION_IDS } from "@/lib/content";
 import { useActiveSection, useScrollLock } from "@/lib/hooks";
-import LanguageToggle from "@/components/chrome/LanguageToggle";
+import ThemeToggle from "@/components/chrome/ThemeToggle";
 import { useLang } from "@/components/providers";
 
 export default function Navbar() {
@@ -107,7 +107,7 @@ export default function Navbar() {
             <Search size={15} strokeWidth={1.9} aria-hidden="true" />
           </button>
 
-          <LanguageToggle />
+          <ThemeToggle />
 
           <a
             href="#contact"
@@ -161,7 +161,7 @@ export default function Navbar() {
               {t("nav.contact")}
               <ArrowUpRight size={13} aria-hidden="true" />
             </a>
-            <LanguageToggle />
+            <ThemeToggle />
           </div>
         </nav>
       </div>

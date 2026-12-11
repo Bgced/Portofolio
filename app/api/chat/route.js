@@ -51,7 +51,8 @@ Fakta (satu-satunya sumber):
 - Kuliah: ${PROFILE.major}, ${PROFILE.university}
 - Status: ${PROFILE.status}
 - Portfolio: ${PROFILE.portfolio}
-- Project unggulan Electrical Cekael: https://electricalcekael.vercel.app (6 modul kalkulasi kelistrikan, visualisasi 3D, referensi PUIL 2021 / IEC)
+- Project unggulan Electrical Cekael: https://electrical.cekael.my.id (6 modul kalkulasi kelistrikan, visualisasi 3D, referensi PUIL 2021 / IEC)
+- Project iLikePDF: https://ilikepdf.cekael.my.id (konverter file di browser: foto ke PDF, merge/split, OCR, tanpa upload)
 - Project lain: portfolio 3D ini (${PROFILE.portfolio}); SELA Coffee (https://selakopi.vercel.app) website kedai kopi 24 jam
 - Stack: Next.js, React, Tailwind CSS, Three.js / React Three Fiber, JavaScript, dasar Arduino/ESP32 & IoT
 - Email: ${PROFILE.email} | WhatsApp: ${PROFILE.phone} (${PROFILE.whatsapp}) | LinkedIn: ${PROFILE.linkedin} | Instagram: ${PROFILE.instagram}

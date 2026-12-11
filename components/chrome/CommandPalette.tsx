@@ -225,13 +225,13 @@ export default function CommandPalette() {
         run: () => goSection("playground"),
       },
       {
-        id: "nav-circuit-lab",
-        label: en ? "Circuit Lab" : "Lab Circuit",
-        hint: "#circuit-lab",
-        keywords: "circuit lab resistor ohm led rc elektronika elektro tool hitung",
+        id: "nav-assistant",
+        label: en ? "AI Assistant" : "AI Assistant",
+        hint: "#assistant",
+        keywords: "ai assistant chat asisten tanya cekael ai",
         group: "navigate",
-        icon: Wrench,
-        run: () => goSection("circuit-lab"),
+        icon: Sparkles,
+        run: () => goSection("assistant"),
       },
       {
         id: "nav-stack",
@@ -392,14 +392,29 @@ export default function CommandPalette() {
       {
         id: "action-electrical",
         label: en ? "Open Electrical Cekael ↗" : "Buka Electrical Cekael ↗",
-        hint: "electricalcekael.vercel.app",
+        hint: "electrical.cekael.my.id",
         keywords: "electrical cekael lab engineering external project",
         group: "actions",
         icon: ExternalLink,
         run: () => {
-          window.open("https://electricalcekael.vercel.app", "_blank", "noopener,noreferrer");
+          window.open("https://electrical.cekael.my.id", "_blank", "noopener,noreferrer");
           toast({
             title: en ? "Opening Electrical Cekael…" : "Membuka Electrical Cekael…",
+            variant: "info",
+          });
+        },
+      },
+      {
+        id: "action-ilikepdf",
+        label: en ? "Open iLikePDF ↗" : "Buka iLikePDF ↗",
+        hint: "ilikepdf.cekael.my.id",
+        keywords: "ilikepdf pdf convert konverter file external project",
+        group: "actions",
+        icon: ExternalLink,
+        run: () => {
+          window.open("https://ilikepdf.cekael.my.id", "_blank", "noopener,noreferrer");
+          toast({
+            title: en ? "Opening iLikePDF…" : "Membuka iLikePDF…",
             variant: "info",
           });
         },

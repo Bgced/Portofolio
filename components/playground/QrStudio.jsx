@@ -366,7 +366,7 @@ export default function QrStudio() {
                 className={inputClass}
                 value={url}
                 onChange={(event) => setUrl(event.target.value)}
-                placeholder="electricalcekael.vercel.app"
+                placeholder="electrical.cekael.my.id"
                 inputMode="url"
                 autoCapitalize="none"
                 spellCheck={false}

@@ -106,9 +106,19 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`dark ${instrument.variable} ${sora.variable} ${plex400.variable} ${plex600.variable}`}
+      data-theme="dark"
+      className={`${instrument.variable} ${sora.variable} ${plex400.variable} ${plex600.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        {/* Pre-paint: terapkan tema tersimpan sebelum paint pertama (tanpa kedip) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{var t=localStorage.getItem("cekael.theme.v1");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}',
+          }}
+        />
+      </head>
       <body className="min-h-screen overflow-x-hidden bg-canvas text-ink antialiased">
         <script
           type="application/ld+json"

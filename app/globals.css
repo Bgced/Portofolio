@@ -6,14 +6,14 @@
    dipertahankan supaya komponen lama tetap jalan.
 ------------------------------------------------------------------- */
 :root {
-  --bg: #0A0A0B;
-  --bg-soft: #0D0D0F;
-  --surface: #141417;
-  --surface-2: #1C1C20;
-  --text: #F4F4F5;
-  --muted: #9CA3AF;
-  --line: #27272B;
-  --line-soft: #1E1E21;
+  --bg: #000000;
+  --bg-soft: #08080A;
+  --surface: #101013;
+  --surface-2: #17171B;
+  --text: #F5F5F7;
+  --muted: #9BA1AC;
+  --line: #2A2A2F;
+  --line-soft: #1D1D21;
   --accent: #7C86FF;
   --accent-hover: #9AA2FF;
   --accent-2: #B4BBFF;
@@ -34,6 +34,43 @@
   --font-display: var(--font-sora), var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
   color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------
+   WHITE MODE — override token di <html data-theme="light">.
+   Kanvas kertas, teks tinta, aksen indigo pekat biar tetap kebaca
+   di layar IPS terang. Tanpa glow, tanpa bayangan gelap.
+------------------------------------------------------------------- */
+html[data-theme="light"] {
+  --bg: #FBFBFC;
+  --bg-soft: #F4F4F6;
+  --surface: #FFFFFF;
+  --surface-2: #F0F0F3;
+  --text: #131316;
+  --muted: #5B616B;
+  --line: #E2E2E7;
+  --line-soft: #ECECEF;
+  --accent: #4A56D6;
+  --accent-hover: #3B47C2;
+  --accent-2: #404CC8;
+  --accent-ink: #FFFFFF;
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+  --danger: #D6453A;
+  --ok: #178A54;
+  --card-hairline: color-mix(in srgb, var(--text) 14%, transparent);
+  --card-hairline-soft: color-mix(in srgb, var(--text) 8%, transparent);
+  color-scheme: light;
+}
+
+html[data-theme="light"] ::selection {
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  color: var(--text);
+}
+html[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: #D4D4DA;
+}
+html[data-theme="light"] ::-webkit-scrollbar-track {
+  background: var(--bg);
 }
 
 @theme inline {
@@ -258,43 +295,17 @@ body {
   display: block;
   width: 100%;
   min-width: 0;
-  padding: 5px;
+  padding: 0;
   border-radius: var(--card-shell-radius);
-  border: 1px solid var(--card-hairline);
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--text) 14%, transparent) 0%,
-      color-mix(in srgb, var(--text) 4%, transparent) 4%,
-      color-mix(in srgb, var(--surface-2) 60%, transparent) 14%,
-      color-mix(in srgb, var(--surface-2) 30%, transparent) 100%
-    );
-  box-shadow:
-    0 32px 64px -32px color-mix(in srgb, var(--accent) 18%, transparent),
-    0 24px 48px -32px rgba(0, 0, 0, 0.92),
-    0 6px 14px -10px rgba(0, 0, 0, 0.8),
-    inset 0 1px 0 color-mix(in srgb, var(--text) 10%, transparent),
-    inset 0 0 0 1px color-mix(in srgb, var(--accent) 3%, transparent);
+  border: 1px solid var(--line-soft);
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
   text-align: left;
-  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 320ms ease, box-shadow 320ms ease;
+  transition: border-color 320ms ease;
 }
 
-/* Top highlight: garis tipis amber di tepi atas kartu */
+/* Tanpa highlight puncak — permukaan datar */
 .card-shell::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 12%;
-  right: 12%;
-  height: 1px;
-  background: linear-gradient(90deg,
-    transparent,
-    color-mix(in srgb, var(--accent) 35%, transparent) 30%,
-    color-mix(in srgb, var(--accent) 55%, transparent) 50%,
-    color-mix(in srgb, var(--accent) 35%, transparent) 70%,
-    transparent);
-  z-index: 2;
-  pointer-events: none;
+  content: none;
 }
 
 .card-surface {
@@ -303,22 +314,9 @@ body {
   min-width: 0;
   height: 100%;
   padding: 1.5rem;
-  border-radius: var(--card-surface-radius);
-  border: 1px solid var(--card-hairline-soft);
-  background:
-    radial-gradient(
-      120% 90% at 12% 0%,
-      color-mix(in srgb, var(--text) 5%, transparent),
-      transparent 46%
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--surface) 93%, transparent),
-      color-mix(in srgb, var(--bg) 87%, transparent)
-    );
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--text) 7%, transparent),
-    inset 0 -18px 30px -24px rgba(0, 0, 0, 0.8);
+  border-radius: 0;
+  border: none;
+  background: transparent;
   overflow-wrap: break-word;
 }
 
@@ -340,28 +338,16 @@ body {
    border-dashed kalah, jadi varian ini harus tinggal di file yang sama. */
 .card-dashed { border-style: dashed; }
 
-/* Dek kartu: lapisan di belakang kartu featured, menjulur keluar shell.
-   Shell tetap overflow-hidden; lapisan ini hidup di wrapper, bukan di dalam. */
-.card-fan {
-  position: absolute;
-  inset: 12px 14px 0;
-  z-index: 0;
-  pointer-events: none;
-  border-radius: var(--card-shell-radius);
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--surface-2) 86%, var(--text) 5%);
-  opacity: 0.8;
-  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+/* Dek kartu & hover angkat: dimatikan — tampilan datar, tanpa lapisan */
+.card-fan,
+.card-fan-l,
+.card-fan-r {
+  display: none;
 }
-.card-fan-l { transform: translateY(8px) rotate(-1.2deg); }
-.card-fan-r { transform: translateY(12px) rotate(1.4deg); opacity: 0.55; }
-.group:hover .card-fan-l,
-.group:focus-within .card-fan-l { transform: translateY(6px) rotate(-1.8deg); opacity: 0.95; }
-.group:hover .card-fan-r,
-.group:focus-within .card-fan-r { transform: translateY(10px) rotate(2deg); opacity: 0.7; }
-/* Kartu featured ikut terangkat halus saat wrapper-nya di-hover */
 .group:hover > .card-shell,
-.group:focus-within > .card-shell { transform: translateY(-4px) scale(1.004); }
+.group:focus-within > .card-shell {
+  transform: none;
+}
 
 /* Ambient haze: dimatikan — tampilan editorial, tanpa glow blur */
 .card-glow {

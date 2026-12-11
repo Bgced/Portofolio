@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, Plus } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
@@ -8,31 +9,6 @@ import { PROJECTS } from "@/lib/content";
 import { PROJECTS_EN } from "@/lib/content-en";
 import { useLang } from "@/components/providers";
 import FloatingCard from "@/components/ui/FloatingCard";
-
-/** Tumpukan plat isometrik murni CSS: garis tipis cyan di atas hitam, tanpa glow. */
-function CubeStack() {
-  return (
-    <div
-      aria-hidden="true"
-      className="float-y relative mx-auto h-28 w-28 sm:h-32 sm:w-32"
-      style={{ perspective: "700px" }}
-    >
-      {[0, 1, 2, 3].map((layer) => (
-        <span
-          key={layer}
-          className="absolute inset-0 rounded-[6px] border border-accent/35"
-          style={{
-            transform: `rotateX(58deg) rotateZ(45deg) translateZ(${layer * 15}px)`,
-            background:
-              layer === 0
-                ? "color-mix(in srgb, var(--accent) 10%, transparent)"
-                : "color-mix(in srgb, var(--surface-2) 88%, transparent)",
-          }}
-        />
-      ))}
-    </div>
-  );
-}
 
 export default function Projects() {
   const { t, lang } = useLang();
@@ -57,36 +33,26 @@ export default function Projects() {
       <div className="grid gap-4 sm:gap-5 lg:grid-cols-12">
         {/* featured: penuh, visual + copy berdampingan */}
         <Reveal className="group relative lg:col-span-12">
-        <span aria-hidden="true" className="card-fan card-fan-r" />
-        <span aria-hidden="true" className="card-fan card-fan-l" />
         <FloatingCard
             as="article"
-            glow
             className="relative z-10"
             surfaceClassName="card-surface--flush grid h-full lg:grid-cols-[0.85fr_1.15fr]"
           >
-            <div className="relative flex min-h-[240px] flex-col justify-between overflow-hidden border-b border-line-soft p-5 lg:min-h-[360px] lg:border-b-0 lg:border-r">
-
-
-              <div className="relative flex items-center justify-between gap-2">
-                <span className="card-badge">{featured.code}</span>
-                <span className="rounded-full border border-ok/40 bg-surface-2 px-2.5 py-1 font-mono text-[0.58rem] uppercase tracking-[0.1em] text-ok">
+            {/* preview project */}
+            <div className="relative min-h-[220px] overflow-hidden border-b border-line-soft lg:min-h-[360px] lg:border-b-0 lg:border-r">
+              <Image
+                src={`/work/${featured.id}.webp`}
+                alt={featured.title}
+                fill
+                sizes="(min-width: 1024px) 480px, 100vw"
+                className="object-cover"
+                priority
+              />
+              <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 p-4">
+                <span className="card-badge bg-canvas/80 backdrop-blur">{featured.code}</span>
+                <span className="rounded-full border border-ok/40 bg-canvas/80 px-2.5 py-1 font-mono text-[0.58rem] uppercase tracking-[0.1em] text-ok backdrop-blur">
                   live
                 </span>
-              </div>
-
-              <div className="relative flex flex-1 items-center justify-center py-6">
-                <CubeStack />
-              </div>
-
-              <div className="relative flex items-end justify-between gap-3">
-                <div>
-                  <p className="mono-label">build</p>
-                  <p className="mt-0.5 font-mono text-[0.7rem] text-ink">next.js · r3f · tailwind</p>
-                </div>
-                <p className="font-mono text-[0.64rem] tracking-[0.14em] text-muted">
-                  {featured.year}
-                </p>
               </div>
             </div>
 
@@ -149,6 +115,16 @@ export default function Projects() {
                 className={archived ? "border-dashed" : ""}
                 surfaceClassName="card-surface--tight flex h-full flex-col"
               >
+                <div className="mb-3 aspect-[16/10] w-full overflow-hidden rounded-xl border border-line-soft bg-canvas">
+                  <Image
+                    src={`/work/${project.id}.webp`}
+                    alt={project.title}
+                    width={1200}
+                    height={750}
+                    sizes="(min-width: 1024px) 420px, 100vw"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[0.64rem] tracking-[0.16em] text-accent">
                     {project.code}
@@ -222,6 +198,16 @@ export default function Projects() {
                 className={archived ? "border-dashed" : ""}
                 surfaceClassName="card-surface--tight flex h-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
               >
+                <div className="hidden h-24 w-44 shrink-0 overflow-hidden rounded-xl border border-line-soft bg-canvas sm:block">
+                  <Image
+                    src={`/work/${project.id}.webp`}
+                    alt={project.title}
+                    width={1200}
+                    height={750}
+                    sizes="176px"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-[0.64rem] tracking-[0.16em] text-accent">
