@@ -42,7 +42,7 @@ export default function Hero() {
       id="home"
       className="relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden pb-12 pt-28 sm:pt-32"
     >
-      <div className="relative z-10 mx-auto w-full max-w-[1240px] px-5 sm:px-7">
+      <div className="relative z-10 mx-auto w-full max-w-[1560px] px-5 sm:px-7">
         <p className="eyebrow">{t("hero.eyebrow")}</p>
 
         {/* nama besar + foto di tengah; susun ulang di mobile */}

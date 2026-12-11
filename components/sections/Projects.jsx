@@ -2,272 +2,142 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import { PROJECTS } from "@/lib/content";
 import { PROJECTS_EN } from "@/lib/content-en";
 import { useLang } from "@/components/providers";
-import FloatingCard from "@/components/ui/FloatingCard";
 
+/**
+ * Work — image-led, tanpa kartu: gambar besar, judul, deskripsi, link.
+ * Komposisi referensi editorial, konten sendiri.
+ */
 export default function Projects() {
   const { t, lang } = useLang();
   const en = lang === "en";
-  const localized = PROJECTS.map((project) =>
+  const list = PROJECTS.map((project) =>
     en ? { ...project, ...(PROJECTS_EN[project.id] ?? {}) } : project
   );
-  const featured = localized.find((project) => project.featured) ?? localized[0];
-  const rest = localized.filter((project) => project.id !== featured.id);
+  const featured = list.find((project) => project.featured) ?? list[0];
+  const rest = list.filter((project) => project.id !== featured.id);
 
   return (
     <section id="projects" className="section-shell">
       <SectionHeading
-        index="04"
         kicker={t("projects.kicker")}
         title={t("projects.title")}
         accent={t("projects.accent")}
         intro={t("projects.intro")}
       />
 
-      {/* susunan beda-beda per project, bukan grid seragam */}
-      <div className="grid gap-4 sm:gap-5 lg:grid-cols-12">
-        {/* featured: penuh, visual + copy berdampingan */}
-        <Reveal className="group relative lg:col-span-12">
-        <FloatingCard
-            as="article"
-            className="relative z-10"
-            surfaceClassName="card-surface--flush grid h-full lg:grid-cols-[0.85fr_1.15fr]"
-          >
-            {/* preview project */}
-            <div className="relative min-h-[220px] overflow-hidden border-b border-line-soft lg:min-h-[360px] lg:border-b-0 lg:border-r">
-              <Image
-                src={`/work/${featured.id}.webp`}
-                alt={featured.title}
-                fill
-                sizes="(min-width: 1024px) 480px, 100vw"
-                className="object-cover"
-                priority
-              />
-              <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 p-4">
-                <span className="card-badge bg-canvas/80 backdrop-blur">{featured.code}</span>
-                <span className="rounded-full border border-ok/40 bg-canvas/80 px-2.5 py-1 font-mono text-[0.58rem] uppercase tracking-[0.1em] text-ok backdrop-blur">
-                  live
-                </span>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-4 p-5 sm:p-6 lg:p-7">
-              <span className="pill w-fit">{t("projects.featured")}</span>
-
-              <h3 className="max-w-[26ch] text-[clamp(1.4rem,2.6vw,2rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
-                {featured.title}
-              </h3>
-
-              <p className="max-w-[52ch] text-[0.88rem] leading-relaxed text-muted">
-                {featured.desc}
-              </p>
-
-              <ul className="mt-1 flex flex-col gap-2">
-                {featured.highlights?.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-[0.8rem] text-muted">
-                    <span
-                      aria-hidden="true"
-                      className="mt-[0.42rem] h-1 w-1 shrink-0 rotate-45 bg-accent"
-                    />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="flex flex-wrap gap-1.5">
-                {featured.tags.map((tag) => (
-                  <span key={tag} className="pill">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-2">
-                <a
-                  href={featured.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary w-full sm:w-auto"
-                >
-                  {t("projects.cta")}
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-                <Link href={`/work/${featured.id}`} className="btn btn-ghost w-full sm:w-auto">
-                  {en ? "Detail" : "Detail"}
-                </Link>
-              </div>
-            </div>
-          </FloatingCard>
-        </Reveal>
-
-        {/* dua project berdampingan */}
-        {rest.slice(0, 2).map((project) => {
-          const archived = project.status === "ARCHIVE";
-          return (
-            <Reveal key={project.id} delay={60} className="lg:col-span-6">
-              <FloatingCard
-                as="article"
-                className={archived ? "border-dashed" : ""}
-                surfaceClassName="card-surface--tight flex h-full flex-col"
+      {/* featured: gambar lebar + judul besar di bawahnya */}
+      <Reveal className="group">
+        <a
+          href={featured.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block overflow-hidden rounded-[26px] border border-line-soft"
+        >
+          <Image
+            src={`/work/${featured.id}.webp`}
+            alt={featured.title}
+            width={1200}
+            height={750}
+            sizes="(min-width: 1024px) 1100px, 100vw"
+            priority
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+          />
+        </a>
+        <div className="mt-6 grid gap-4 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
+          <div>
+            <p className="text-[0.82rem] text-muted">
+              {featured.year} · {featured.status === "LIVE" ? (en ? "Live" : "Live") : en ? "Archive" : "Arsip"}
+            </p>
+            <h3 className="mt-2 max-w-[22ch] text-[clamp(1.7rem,3.4vw,2.8rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
+              {featured.title}
+            </h3>
+          </div>
+          <div>
+            <p className="max-w-[54ch] text-[0.95rem] leading-relaxed text-muted">{featured.desc}</p>
+            <ul className="mt-4 flex flex-col gap-1.5">
+              {featured.highlights?.map((item) => (
+                <li key={item} className="text-[0.88rem] text-muted">
+                  — {item}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-[0.82rem] text-muted">{featured.tags.join(" · ")}</p>
+            <div className="mt-5 flex flex-wrap items-center gap-4">
+              <a
+                href={featured.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[0.92rem] font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent"
               >
-                <div className="mb-3 aspect-[16/10] w-full overflow-hidden rounded-xl border border-line-soft bg-canvas">
-                  <Image
-                    src={`/work/${project.id}.webp`}
-                    alt={project.title}
-                    width={1200}
-                    height={750}
-                    sizes="(min-width: 1024px) 420px, 100vw"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[0.64rem] tracking-[0.16em] text-accent">
-                    {project.code}
-                  </span>
-                  <span
-                    className={`border px-2.5 py-1 font-mono text-[0.56rem] uppercase tracking-[0.1em] ${
-                      archived
-                        ? "border-line-soft bg-surface-2 text-ink/70"
-                        : "border-ok/40 bg-surface-2 text-ok"
-                    }`}
-                  >
-                    {project.status}
-                  </span>
-                </div>
-
-                <div className="mt-4 flex items-baseline justify-between gap-2">
-                  <p className="mono-label">{project.year}</p>
-                </div>
-
-                <h3
-                  className={`mt-1 text-[1.02rem] font-semibold leading-snug ${
-                    archived ? "text-muted" : "text-ink"
-                  }`}
-                >
-                  {project.title}
-                </h3>
-
-                <p className="mt-2 flex-1 text-[0.82rem] leading-relaxed text-muted">
-                  {project.desc}
-                </p>
-
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="pill">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="mt-4 flex items-center justify-between gap-3 border-t border-line-soft pt-3">
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1.5 text-[0.76rem] font-semibold transition-colors ${
-                      archived ? "text-muted hover:text-ink" : "text-accent hover:text-ink"
-                    }`}
-                  >
-                    {project.cta}
-                    <ArrowUpRight size={13} aria-hidden="true" />
-                  </a>
-                  <Link
-                    href={`/work/${project.id}`}
-                    className="inline-flex items-center text-[0.76rem] font-semibold text-muted transition-colors hover:text-ink"
-                  >
-                    Detail
-                  </Link>
-                </div>
-              </FloatingCard>
-            </Reveal>
-          );
-        })}
-
-        {/* project terakhir: baris lebar, beda susunan */}
-        {rest.slice(2).map((project) => {
-          const archived = project.status === "ARCHIVE";
-          return (
-            <Reveal key={project.id} delay={90} className="lg:col-span-12">
-              <FloatingCard
-                as="article"
-                className={archived ? "border-dashed" : ""}
-                surfaceClassName="card-surface--tight flex h-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+                {t("projects.cta")}
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+              <Link
+                href={`/work/${featured.id}`}
+                className="text-[0.92rem] font-medium text-muted transition-colors hover:text-ink"
               >
-                <div className="hidden h-24 w-44 shrink-0 overflow-hidden rounded-xl border border-line-soft bg-canvas sm:block">
-                  <Image
-                    src={`/work/${project.id}.webp`}
-                    alt={project.title}
-                    width={1200}
-                    height={750}
-                    sizes="176px"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-[0.64rem] tracking-[0.16em] text-accent">
-                      {project.code}
-                    </span>
-                    <span className="mono-label">{project.year}</span>
-                  </div>
-                  <h3
-                    className={`mt-1.5 text-[1.02rem] font-semibold leading-snug ${
-                      archived ? "text-muted" : "text-ink"
-                    }`}
-                  >
-                    {project.title}
-                  </h3>
-                  <p className="mt-1.5 text-[0.82rem] leading-relaxed text-muted">
-                    {project.desc}
-                  </p>
-                </div>
-
-                <div className="flex shrink-0 flex-wrap items-center gap-3">
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.tags.map((tag) => (
-                      <span key={tag} className="pill">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1.5 text-[0.76rem] font-semibold transition-colors ${
-                      archived ? "text-muted hover:text-ink" : "text-accent hover:text-ink"
-                    }`}
-                  >
-                    {project.cta}
-                    <ArrowUpRight size={13} aria-hidden="true" />
-                  </a>
-                  <Link
-                    href={`/work/${project.id}`}
-                    className="inline-flex items-center text-[0.76rem] font-semibold text-muted transition-colors hover:text-ink"
-                  >
-                    Detail
-                  </Link>
-                </div>
-              </FloatingCard>
-            </Reveal>
-          );
-        })}
-
-        {/* antrian project */}
-        <div className="lg:col-span-12">
-          <div className="flex h-full flex-col items-start justify-center gap-2 rounded-[24px] border border-dashed border-line px-5 py-5 text-left sm:flex-row sm:items-center sm:gap-4">
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-line-soft text-accent">
-              <Plus size={14} aria-hidden="true" />
-            </span>
-            <p className="text-[0.82rem] text-muted">{t("projects.next")}</p>
+                Detail
+              </Link>
+            </div>
           </div>
         </div>
+      </Reveal>
+
+      {/* project lain: grid dua kolom, gambar di atas */}
+      <div className="mt-14 grid gap-10 sm:grid-cols-2 sm:gap-8">
+        {rest.map((project, index) => (
+          <Reveal key={project.id} delay={index * 60}>
+            <a
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block"
+            >
+              <div className="overflow-hidden rounded-[22px] border border-line-soft">
+                <Image
+                  src={`/work/${project.id}.webp`}
+                  alt={project.title}
+                  width={1200}
+                  height={750}
+                  sizes="(min-width: 1024px) 540px, 100vw"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="mt-4 flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-[0.82rem] text-muted">
+                    {project.year} ·{" "}
+                    {project.status === "LIVE" ? (en ? "Live" : "Live") : en ? "Archive" : "Arsip"}
+                  </p>
+                  <h3 className="mt-1.5 text-[1.25rem] font-semibold leading-snug tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
+                    {project.title}
+                  </h3>
+                  <p className="mt-2 max-w-[46ch] text-[0.88rem] leading-relaxed text-muted">
+                    {project.desc}
+                  </p>
+                  <p className="mt-2.5 text-[0.8rem] text-muted/80">{project.tags.join(" · ")}</p>
+                </div>
+                <ArrowUpRight
+                  size={18}
+                  aria-hidden="true"
+                  className="mt-1 shrink-0 text-muted transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:text-accent"
+                />
+              </div>
+            </a>
+          </Reveal>
+        ))}
       </div>
+
+      {/* antrian project */}
+      <p className="mt-12 border-t border-line-soft pt-5 text-[0.88rem] text-muted">
+        {t("projects.next")}
+      </p>
     </section>
   );
 }

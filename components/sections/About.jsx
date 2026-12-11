@@ -57,10 +57,6 @@ export default function About() {
                 <p className="mt-1 text-[1.05rem] font-semibold leading-tight text-ink">{PROFILE.name}</p>
                 <p className="mt-1 text-[0.76rem] text-muted">{PROFILE.role}</p>
               </div>
-              {/* hover hint */}
-              <span className="photo-hint pointer-events-none absolute right-3 top-3 font-mono text-[0.52rem] uppercase tracking-[0.14em] text-accent-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                live
-              </span>
             </div>
           </FloatingCard>
         </Reveal>
@@ -75,7 +71,7 @@ export default function About() {
             <dl className="mt-5 divide-y divide-line border-t border-line">
               {FACTS.map((fact) => (
                 <div key={fact.labelKey} className="flex items-baseline justify-between gap-4 py-2.5">
-                  <dt className="font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted">
+                  <dt className="text-[0.82rem] text-muted">
                     {t(fact.labelKey)}
                   </dt>
                   <dd className="text-right text-[0.8rem] font-medium text-ink">{t(fact.valueKey)}</dd>

@@ -16,7 +16,7 @@ export default function SectionHeading({ index = "01", kicker = "", title, accen
         {kicker || title}
       </p>
 
-      <h2 className="display-title mt-4 max-w-3xl text-[clamp(1.9rem,5vw,3.4rem)]">
+      <h2 className="display-title mt-4 max-w-3xl text-[clamp(2.1rem,6vw,4.4rem)]">
         <span className="hologram" data-holo={title}>
           {title}
         </span>

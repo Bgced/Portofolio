@@ -39,7 +39,7 @@ export default function Stack() {
 
             <div className="min-w-0">
               <p className="text-[0.82rem] leading-relaxed text-muted">{group.blurb}</p>
-              <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[0.66rem] uppercase tracking-[0.1em] text-muted">
+              <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 text-[0.85rem] text-muted">
                 {group.items.map((item) => (
                   <span key={item}>{item}</span>
                 ))}

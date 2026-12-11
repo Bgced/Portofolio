@@ -14,16 +14,16 @@ export default function Marquee({ items = MARQUEE, reverse = false, duration = 4
       }}
     >
       <div
-        className="marquee-track items-center gap-8 whitespace-nowrap"
+        className="marquee-track items-center gap-6 whitespace-nowrap"
         style={{ animationDuration: `${duration}s`, animationDirection: reverse ? "reverse" : "normal" }}
       >
         {list.map((item, index) => (
           <span
             key={`${item}-${index}`}
-            className="flex items-center gap-8 font-mono text-[10px] tracking-[0.22em] text-muted uppercase"
+            className="flex items-center gap-6 text-[clamp(1.05rem,2.4vw,1.9rem)] font-semibold tracking-[-0.01em] text-ink"
           >
             {item}
-            <span aria-hidden="true" className="h-1 w-1 rotate-45 bg-accent/70" />
+            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
           </span>
         ))}
       </div>
