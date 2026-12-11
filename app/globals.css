@@ -106,7 +106,7 @@ summary {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 92px;
+  scroll-padding-top: 24px;
   background: var(--bg);
   overflow-x: hidden;
 }

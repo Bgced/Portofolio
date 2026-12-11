@@ -40,7 +40,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden pb-12 pt-28 sm:pt-32"
+      className="relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden pb-16 pt-14 sm:pt-16"
     >
       <div className="relative z-10 mx-auto w-full max-w-[1560px] px-5 sm:px-7">
         <p className="eyebrow">{t("hero.eyebrow")}</p>

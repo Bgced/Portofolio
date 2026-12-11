@@ -1,7 +1,7 @@
 import localFont from "next/font/local";
 import "./globals.css";
 import { Providers } from "@/components/providers";
-import Navbar from "@/components/chrome/Navbar";
+import FloatingNav from "@/components/chrome/FloatingNav";
 import Footer from "@/components/chrome/Footer";
 import ScrollProgress from "@/components/chrome/ScrollProgress";
 import BackToTop from "@/components/chrome/BackToTop";
@@ -145,9 +145,9 @@ export default function RootLayout({ children }) {
           <div className="scene-vignette" aria-hidden="true" />
 
           <ScrollProgress />
-          <Navbar />
           <main className="relative z-10">{children}</main>
           <Footer />
+          <FloatingNav />
           <BackToTop />
           <IntroOverlay />
           <UiSandbox />
