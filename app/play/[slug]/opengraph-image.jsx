@@ -34,8 +34,8 @@ export default function Image({ params }) {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              border: "2px solid #F5A524",
-              color: "#F5A524",
+              border: "2px solid #7C86FF",
+              color: "#7C86FF",
               fontSize: 18,
               fontWeight: 700,
             }}
@@ -48,7 +48,7 @@ export default function Image({ params }) {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 26, color: "#F5A524", letterSpacing: "0.12em" }}>
+          <div style={{ fontSize: 26, color: "#7C86FF", letterSpacing: "0.12em" }}>
             {item.code} · {item.kind}
           </div>
           <div style={{ fontSize: 80, fontWeight: 800, lineHeight: 1.05, marginTop: 14, letterSpacing: "-0.02em" }}>

@@ -27,8 +27,8 @@ export default function OpengraphImage() {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              border: "2px solid #F5A524",
-              color: "#F5A524",
+              border: "2px solid #7C86FF",
+              color: "#7C86FF",
               fontSize: 20,
               fontWeight: 700,
             }}
@@ -44,7 +44,7 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 96, fontWeight: 800, lineHeight: 1.02, letterSpacing: "-0.02em" }}>
             Cedric Kilian
           </div>
-          <div style={{ fontSize: 42, color: "#F5A524", marginTop: 16 }}>
+          <div style={{ fontSize: 42, color: "#7C86FF", marginTop: 16 }}>
             Front-End Developer
           </div>
           <div

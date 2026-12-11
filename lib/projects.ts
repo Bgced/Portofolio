@@ -41,10 +41,34 @@ export const PROJECTS: Project[] = [
     },
     challenge: { id: TODO, en: TODO },
     result: {
-      id: "6 modul kalkulasi kelistrikan, live di electricalcekael.vercel.app. Referensi PUIL 2021 / IEC.",
-      en: "6 electrical calculation modules, live at electricalcekael.vercel.app. References PUIL 2021 / IEC.",
+      id: "6 modul kalkulasi kelistrikan, live di electrical.cekael.my.id. Referensi PUIL 2021 / IEC.",
+      en: "6 electrical calculation modules, live at electrical.cekael.my.id. References PUIL 2021 / IEC.",
     },
-    links: { live: "https://electricalcekael.vercel.app", repo: TODO },
+    links: { live: "https://electrical.cekael.my.id", repo: TODO },
+  },
+  {
+    slug: "ilikepdf",
+    code: "ILP-01",
+    title: "iLikePDF — Konverter File di Browser",
+    year: "2026",
+    role: "Front-end (solo)",
+    status: "LIVE",
+    featured: false,
+    stack: ["Next.js", "PDF.js", "Browser APIs"],
+    problem: {
+      id: "Konversi file sering butuh app berat atau upload ke server orang.",
+      en: "Converting files usually means a heavy app or uploading to someone's server.",
+    },
+    solution: {
+      id: "Semua konversi jalan di browser: foto ke PDF, merge, split, OCR.",
+      en: "Everything converts in the browser: photos to PDF, merge, split, OCR.",
+    },
+    challenge: { id: TODO, en: TODO },
+    result: {
+      id: "Live di ilikepdf.cekael.my.id. Gratis, tanpa watermark, file tetap di perangkat.",
+      en: "Live at ilikepdf.cekael.my.id. Free, no watermark, files stay on device.",
+    },
+    links: { live: "https://ilikepdf.cekael.my.id", repo: TODO },
   },
   {
     slug: "portfolio-3d",

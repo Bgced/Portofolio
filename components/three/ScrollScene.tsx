@@ -22,18 +22,18 @@ type Mood = "wire" | "off";
 
 const PALETTES = {
   light: {
-    clay: "#F2F1ED",
-    clayEdge: "#9AA0A6",
-    wire: "#F5A524",
-    rim: "#FFC46B",
+    clay: "#F4F4F5",
+    clayEdge: "#9CA3AF",
+    wire: "#7C86FF",
+    rim: "#B4BBFF",
     light: 2.1,
     ambient: 1.15,
   },
   dark: {
-    clay: "#14161A",
-    clayEdge: "#F5A524",
-    wire: "#F5A524",
-    rim: "#FFC46B",
+    clay: "#141417",
+    clayEdge: "#7C86FF",
+    wire: "#7C86FF",
+    rim: "#B4BBFF",
     light: 1.2,
     ambient: 0.3,
   },

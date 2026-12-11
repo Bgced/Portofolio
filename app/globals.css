@@ -1,24 +1,23 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   AMBER + SLATE — industrial engineering. Kanvas slate hampir hitam,
-   aksen amber (sinyal/voltage), satu aksen kedua teal redup buat
-   status. Nama token lama (--bg, --surface, --text, --accent, ...)
+   EDITORIAL DARK — netral hitam-pekat + putih gading, satu aksen
+   indigo. Nama token lama (--bg, --surface, --text, --accent, ...)
    dipertahankan supaya komponen lama tetap jalan.
 ------------------------------------------------------------------- */
 :root {
-  --bg: #0B0C0E;
-  --bg-soft: #0E1013;
-  --surface: #14161A;
-  --surface-2: #1B1E23;
-  --text: #F2F1ED;
-  --muted: #9AA0A6;
-  --line: #2A2E35;
-  --line-soft: #21252B;
-  --accent: #F5A524;
-  --accent-hover: #FFB84D;
-  --accent-2: #FFC46B;
-  --accent-ink: #14100A;
+  --bg: #0A0A0B;
+  --bg-soft: #0D0D0F;
+  --surface: #141417;
+  --surface-2: #1C1C20;
+  --text: #F4F4F5;
+  --muted: #9CA3AF;
+  --line: #27272B;
+  --line-soft: #1E1E21;
+  --accent: #7C86FF;
+  --accent-hover: #9AA2FF;
+  --accent-2: #B4BBFF;
+  --accent-ink: #0A0B1E;
   --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
   --glow: transparent;
   --grid: rgba(242, 241, 237, 0.05);
@@ -79,13 +78,6 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   background-color: var(--bg);
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--text) 2.5%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--text) 2.5%, transparent) 1px, transparent 1px),
-    radial-gradient(ellipse 80% 60% at 50% -10%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 60%),
-    radial-gradient(ellipse 60% 50% at 80% 110%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 70%);
-  background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%;
-  background-position: center top, center top, 0 0, 0 0;
   color: var(--text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -105,7 +97,7 @@ body {
   background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #2A2E35;
+  background: #27272B;
   border-radius: 6px;
   border: 2px solid var(--bg);
 }
@@ -130,7 +122,7 @@ body {
   padding-block: clamp(3.75rem, 8vw, 6.5rem);
 }
 
-/* Garis pemisah antar-section: tipis, memudar, dengan glow amber di tengah */
+/* Garis pemisah antar-section: tipis, flat */
 .section-shell + .section-shell::before {
   content: "";
   position: absolute;
@@ -138,12 +130,7 @@ body {
   left: 1.15rem;
   right: 1.15rem;
   height: 1px;
-  background: linear-gradient(90deg,
-    transparent 0%,
-    color-mix(in srgb, var(--line) 60%, transparent) 15%,
-    color-mix(in srgb, var(--accent) 18%, transparent) 50%,
-    color-mix(in srgb, var(--line) 60%, transparent) 85%,
-    transparent 100%);
+  background: color-mix(in srgb, var(--line) 70%, transparent);
   pointer-events: none;
 }
 
@@ -153,7 +140,7 @@ body {
   }
 }
 
-/* Label HUD: mono, uppercase, tracking lebar */
+/* Label editorial: mono, uppercase, tracking lebar, tanpa glow */
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -162,7 +149,7 @@ body {
   font-size: 0.66rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--accent-2) 78%, var(--muted));
+  color: var(--muted);
 }
 
 .eyebrow::before {
@@ -170,71 +157,21 @@ body {
   width: 2rem;
   height: 1px;
   background: var(--accent);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 60%, transparent);
 }
 
-/* Headline industrial: kapital, rapat, tanpa outline */
+/* Headline editorial: tegas, rapat, tanpa glow */
 .display-title {
   font-family: var(--font-display);
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: -0.045em;
-  line-height: 0.92;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
   color: var(--text);
-  text-shadow:
-    0 2px 24px color-mix(in srgb, var(--accent) 12%, transparent),
-    0 0 60px color-mix(in srgb, var(--text) 4%, transparent);
 }
 
-/* ------------------------------------------------------------------
-   Hologram — teks tebal berlapis glow, ada chromatic split + flicker.
-   Dipakai di judul section & hero biar kesannya diproyeksikan, bukan dicetak.
-------------------------------------------------------------------- */
+/* Judul besar: solid, tanpa flicker/chromatic split */
 .hologram {
   position: relative;
   color: var(--text);
-  text-shadow:
-    0 0 1px color-mix(in srgb, var(--text) 70%, transparent),
-    0 0 10px color-mix(in srgb, var(--accent) 34%, transparent),
-    0 0 26px color-mix(in srgb, var(--accent) 20%, transparent),
-    0 0 52px color-mix(in srgb, var(--accent) 12%, transparent);
-  animation: hologram-flicker 6s ease-in-out infinite;
-}
-
-/* Split kromatik tipis: lapisan accent di belakang teks utama */
-.hologram::before {
-  content: attr(data-holo);
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  color: color-mix(in srgb, var(--accent) 55%, transparent);
-  transform: translate(2px, 0);
-  filter: blur(0.4px);
-  pointer-events: none;
-  opacity: 0.7;
-  animation: hologram-shift 4.5s ease-in-out infinite;
-}
-
-@keyframes hologram-flicker {
-  0%, 100% { opacity: 1; }
-  47% { opacity: 1; }
-  48% { opacity: 0.82; }
-  49% { opacity: 1; }
-  71% { opacity: 1; }
-  72% { opacity: 0.88; }
-  73% { opacity: 1; }
-}
-
-@keyframes hologram-shift {
-  0%, 100% { transform: translate(2px, 0); opacity: 0.65; }
-  50% { transform: translate(-2px, 0); opacity: 0.35; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hologram,
-  .hologram::before {
-    animation: none;
-  }
 }
 
 /* Titik hijau "live" — dipakai di sebelah nama */
@@ -426,22 +363,10 @@ body {
 .group:hover > .card-shell,
 .group:focus-within > .card-shell { transform: translateY(-4px) scale(1.004); }
 
-/* Ambient haze di sudut: dosis 1-2 kartu per halaman (fokus, bukan default) */
+/* Ambient haze: dimatikan — tampilan editorial, tanpa glow blur */
 .card-glow {
-  position: absolute;
-  z-index: 0;
-  top: -26%;
-  right: -14%;
-  width: 62%;
-  aspect-ratio: 1;
-  pointer-events: none;
-  border-radius: 999px;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 46%, transparent), transparent 70%);
-  filter: blur(46px);
-  opacity: 0.24;
-  transition: opacity 420ms ease;
+  display: none;
 }
-.card-shell:hover .card-glow { opacity: 0.34; }
 
 /* Badge pill cyan: label status nyata (kode kartu, live), bukan hiasan */
 .card-badge {
@@ -615,43 +540,13 @@ body {
   transform: scale(1.04);
 }
 
-/* Scanlines — CRT monitor vibe */
+/* Scanlines & corner brackets: dimatikan — foto ditampilkan bersih */
 .photo-scanlines {
-  background: repeating-linear-gradient(
-    0deg,
-    transparent 0px,
-    transparent 2px,
-    rgba(0, 0, 0, 0.12) 2px,
-    rgba(0, 0, 0, 0.12) 4px
-  );
-  mix-blend-mode: multiply;
-  opacity: 0.5;
-  transition: opacity 400ms ease;
-}
-.group:hover .photo-scanlines {
-  opacity: 0.15;
+  display: none;
 }
 
-/* Corner brackets — HUD frame */
 .photo-corner {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-  border-style: solid;
-  border-width: 0;
-  pointer-events: none;
-  transition: border-color 300ms ease, width 300ms ease, height 300ms ease;
-}
-.photo-corner-tl { top: 10px; left: 10px; border-top-width: 2px; border-left-width: 2px; }
-.photo-corner-tr { top: 10px; right: 10px; border-top-width: 2px; border-right-width: 2px; }
-.photo-corner-bl { bottom: 10px; left: 10px; border-bottom-width: 2px; border-left-width: 2px; }
-.photo-corner-br { bottom: 10px; right: 10px; border-bottom-width: 2px; border-right-width: 2px; }
-
-.group:hover .photo-corner {
-  width: 20px;
-  height: 20px;
-  border-color: var(--accent);
+  display: none;
 }
 
 /* Hover: scrim lightens to reveal photo */
@@ -680,8 +575,8 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: var(--radius-sm);
-  padding: 0.78rem 1.15rem;
+  border-radius: 999px;
+  padding: 0.8rem 1.35rem;
   font-size: 0.82rem;
   font-weight: 600;
   line-height: 1;
@@ -713,15 +608,75 @@ body {
   color: var(--accent);
 }
 
+/* ------------------------------------------------------------------
+   Hero editorial: nama raksasa, foto potret, sosial bundar.
+------------------------------------------------------------------- */
+.hero-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3.2rem, 11vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  color: var(--text);
+}
+
+.hero-photo {
+  position: relative;
+  width: clamp(220px, 26vw, 330px);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 32px 64px -34px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+.hero-photo-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent);
+  border-radius: inherit;
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 24rem;
+}
+.hero-meta p {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.social-circle {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  color: var(--text);
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.social-circle:hover {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+  transform: translateY(-3px);
+}
+
 /* chip HUD */
 .pill {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   border: 1px solid color-mix(in srgb, var(--accent) 14%, var(--line));
-  border-radius: 3px;
+  border-radius: 999px;
   background: linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 88%, var(--accent) 4%), var(--surface-2));
-  padding: 0.28rem 0.6rem;
+  padding: 0.32rem 0.75rem;
   font-family: var(--font-mono);
   font-size: 0.62rem;
   letter-spacing: 0.1em;
@@ -1121,33 +1076,7 @@ body {
   initial-value: 0deg;
 }
 .photo-neon {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 6px;
-  background: conic-gradient(
-    from var(--neon-angle),
-    transparent 0deg,
-    transparent 225deg,
-    var(--accent) 280deg,
-    var(--accent-2) 330deg,
-    transparent 360deg
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: neon-run 4s linear infinite;
-  pointer-events: none;
-}
-@keyframes neon-run {
-  to {
-    --neon-angle: 360deg;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .photo-neon {
-    animation: none;
-  }
+  display: none;
 }
 
 /* Ken Burns halus: foto aktif zoom pelan biar keliatan hidup/ganti. */

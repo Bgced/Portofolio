@@ -7,6 +7,9 @@ import Image from "next/image";
    Selalu auto-putar; prefers-reduced-motion cuma bikin transisi instan
    (motion-reduce:transition-none), fotonya tetap berganti. */
 const PHOTOS = [
+  "/photos/photo-7-19e74535.webp",
+  "/photos/photo-5-9171043e.webp",
+  "/photos/photo-6-da2ca1c4.webp",
   "/photos/photo-1-4d803542.webp",
   "/photos/photo-2-e8771ed8.webp",
   "/photos/photo-3-83fa9243.webp",

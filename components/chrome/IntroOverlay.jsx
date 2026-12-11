@@ -33,7 +33,7 @@ export default function IntroOverlay() {
   // Sumber tema = store ui-prefs yang sama dipakai UiSandbox (inline --accent).
   const themeSwatch = (id) => {
     const found = ACCENTS.find((item) => item.id === id);
-    return found ? found.dark : "#f5a524";
+    return found ? found.dark : "#7c86ff";
   };
   const themeLabel = (id) => {
     const found = ACCENTS.find((item) => item.id === id);

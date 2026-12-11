@@ -1,85 +1,90 @@
 "use client";
 
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowUpRight, GitBranch } from "lucide-react";
+import Image from "next/image";
+import { InstagramIcon, LinkedInIcon, MailIcon } from "@/components/Icons";
 import { useLang } from "@/components/providers";
-import { COUNT } from "@/lib/games";
-import { PROJECTS } from "@/lib/content";
+import { PROFILE } from "@/lib/content";
 
 /**
- * Hero — komposisi asimetris ala industrial portfolio: nama raksasa di kiri,
- * blok readout teknis di kanan, rail bertick di tepi kiri sebagai identitas.
- * Nggak ada game di sini — semua game ada di section playground.
+ * Hero — nama besar kiri/kanan, foto potret di tengah, tombol sosial
+ * bundar di bawah nama. Referensi editorial, komposisi sendiri.
  */
+const SOCIALS = [
+  { key: "github", label: "GitHub", href: PROFILE.github, Icon: GitBranch },
+  { key: "linkedin", label: "LinkedIn", href: PROFILE.linkedin, Icon: LinkedInIcon },
+  { key: "instagram", label: "Instagram", href: PROFILE.instagram, Icon: InstagramIcon },
+  { key: "mail", label: "Email", href: `mailto:${PROFILE.email}`, Icon: MailIcon },
+];
+
 export default function Hero() {
   const { t } = useLang();
 
-  // Yang dihitung cuma yang beneran live, biar cocok sama section Work.
-  const liveProjects = PROJECTS.filter((project) => project.status === "LIVE").length;
-
-  const readout = [
-    { label: t("hero.statGames"), value: String(COUNT.games).padStart(2, "0") },
-    { label: t("hero.statTools"), value: String(COUNT.tools).padStart(2, "0") },
-    { label: t("hero.statProjects"), value: String(liveProjects).padStart(2, "0") },
-  ];
+  const socialRow = (
+    <div className="flex items-center gap-2.5">
+      {SOCIALS.map(({ key, label, href, Icon }) => (
+        <a
+          key={key}
+          href={href}
+          target={href.startsWith("mailto:") ? undefined : "_blank"}
+          rel="noopener noreferrer"
+          aria-label={label}
+          className="social-circle"
+        >
+          <Icon width={18} height={18} strokeWidth={1.8} aria-hidden="true" />
+        </a>
+      ))}
+    </div>
+  );
 
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] w-full items-center overflow-hidden pb-20 pt-28 sm:pt-32"
+      className="relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden pb-12 pt-28 sm:pt-32"
     >
-      {/* rail identitas: garis + tick marks di tepi kiri */}
-      <div aria-hidden="true" className="hero-rail pointer-events-none absolute inset-y-0 left-0 hidden w-6 lg:block" />
+      <div className="relative z-10 mx-auto w-full max-w-[1240px] px-5 sm:px-7">
+        <p className="eyebrow">{t("hero.eyebrow")}</p>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1180px] px-5 sm:px-7">
-        <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_auto]">
-          <div className="min-w-0">
-            <p className="eyebrow">{t("hero.eyebrow")}</p>
-
-            <h1
-              className="display-title mt-6 text-[clamp(2.9rem,9vw,6.4rem)]"
-              aria-label="Cedric Kilian"
-            >
-              <span className="hologram block" data-holo={t("hero.line1")} aria-hidden="true">
-                {t("hero.line1")}
-              </span>
-              <span className="hologram block text-accent" data-holo={t("hero.line2")} aria-hidden="true">
-                {t("hero.line2")}
-              </span>
+        {/* nama besar + foto di tengah; susun ulang di mobile */}
+        <div className="mt-7 grid items-center gap-6 lg:grid-cols-[1fr_auto_1fr] lg:gap-8">
+          <div className="flex flex-col items-start gap-5 lg:items-end lg:text-right">
+            <h1 className="hero-name" aria-label={PROFILE.name}>
+              <span className="block">{t("hero.line1")}</span>
             </h1>
-
-            <div className="mt-8 flex flex-wrap items-center gap-2.5">
-              <a href="#projects" className="btn btn-primary">
-                {t("hero.seeWork")}
-                <ArrowRight size={14} aria-hidden="true" />
-              </a>
-              <a href="#playground" className="btn btn-ghost">
-                <Play size={13} aria-hidden="true" />
-                {t("hero.play")}
-              </a>
-            </div>
+            {socialRow}
           </div>
 
-          {/* readout teknis: panel amber solid sebagai penyeimbang sisi kiri */}
-          <dl className="readout w-full max-w-[21rem] justify-self-start lg:w-[21rem]">
-            <div className="readout-head">
-              <span className="readout-head-label">{t("hero.readoutLabel")}</span>
-              <span className="status-dot" aria-hidden="true" />
-            </div>
+          <div className="hero-photo">
+            <Image
+              src="/photos/photo-7-19e74535.webp"
+              alt={PROFILE.name}
+              width={420}
+              height={560}
+              priority
+              className="h-full w-full object-cover object-top"
+            />
+            <span aria-hidden="true" className="hero-photo-frame" />
+          </div>
 
-            <div className="readout-rows">
-              {readout.map((row, index) => (
-                <div key={row.label} className="readout-row">
-                  <span className="readout-index">{String(index + 1).padStart(2, "0")}</span>
-                  <span className="readout-value">{row.value}</span>
-                  <span className="readout-label">{row.label}</span>
-                </div>
-              ))}
+          <div className="flex flex-col items-start gap-5 lg:items-start">
+            <span className="hero-name" aria-hidden="true">
+              <span className="block text-accent">{t("hero.line2")}.</span>
+            </span>
+            <div className="hero-meta">
+              <span className="live-dot" aria-hidden="true" />
+              <p>{t("hero.status")}</p>
             </div>
+          </div>
+        </div>
 
-            <div className="readout-foot">
-              <span>{t("hero.statusNote")}</span>
-            </div>
-          </dl>
+        <div className="mt-9 flex flex-wrap items-center gap-2.5">
+          <a href="#projects" className="btn btn-primary">
+            {t("hero.seeWork")}
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+          <a href="#playground" className="btn btn-ghost">
+            {t("hero.play")}
+          </a>
         </div>
       </div>
     </section>

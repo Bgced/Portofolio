@@ -47,15 +47,8 @@ export default function About() {
           >
             <div className="photo-frame group relative h-full w-full overflow-hidden">
               <PhotoSlideshow />
-              {/* scanline overlay */}
-              <div aria-hidden="true" className="photo-scanlines pointer-events-none absolute inset-0" />
               {/* gradient scrim */}
               <div aria-hidden="true" className="photo-scrim" />
-              {/* corner brackets */}
-              <span aria-hidden="true" className="photo-corner photo-corner-tl" />
-              <span aria-hidden="true" className="photo-corner photo-corner-tr" />
-              <span aria-hidden="true" className="photo-corner photo-corner-bl" />
-              <span aria-hidden="true" className="photo-corner photo-corner-br" />
               {/* info overlay */}
               <div className="absolute inset-x-0 bottom-0 p-4">
                 <p className="font-mono text-[0.56rem] uppercase tracking-[0.18em] text-accent-2">
@@ -68,7 +61,6 @@ export default function About() {
               <span className="photo-hint pointer-events-none absolute right-3 top-3 font-mono text-[0.52rem] uppercase tracking-[0.14em] text-accent-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                 live
               </span>
-              <span aria-hidden="true" className="photo-neon" />
             </div>
           </FloatingCard>
         </Reveal>

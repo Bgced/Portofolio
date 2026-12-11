@@ -288,7 +288,7 @@ export default function RcTool() {
             <text x="50" y="15" fontSize="10" fill="#9AA0A6" fontFamily="monospace">V</text>
 
             {/* curve */}
-            <path d={pathD} fill="none" stroke="#F5A524" strokeWidth="2.5" />
+            <path d={pathD} fill="none" stroke="#7C86FF" strokeWidth="2.5" />
 
             {/* tau marker */}
             <circle cx={tauX} cy={tauY} r="4" fill="#38BDF8" />
@@ -304,7 +304,7 @@ export default function RcTool() {
 
             {/* draggable cursor */}
             <line x1={cursorX} y1="20" x2={cursorX} y2="180" stroke="#9AA0A6" strokeWidth="1.5" strokeDasharray="4 4" />
-            <circle cx={cursorX} cy={cursorY} r="6" fill="#F5A524" stroke="#14100A" strokeWidth="2" />
+            <circle cx={cursorX} cy={cursorY} r="6" fill="#7C86FF" stroke="#14100A" strokeWidth="2" />
           </svg>
 
           <div className="space-y-2">
