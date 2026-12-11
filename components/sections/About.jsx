@@ -29,6 +29,7 @@ export default function About() {
   return (
     <section id="about" className="section-shell">
       <SectionHeading
+        index="01"
         kicker={t("about.kicker")}
         title={t("about.title")}
         accent={t("about.accent")}

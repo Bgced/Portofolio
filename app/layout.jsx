@@ -5,10 +5,8 @@ import FloatingNav from "@/components/chrome/FloatingNav";
 import Footer from "@/components/chrome/Footer";
 import ScrollProgress from "@/components/chrome/ScrollProgress";
 import BackToTop from "@/components/chrome/BackToTop";
-import IntroOverlay from "@/components/chrome/IntroOverlay";
 import CommandPalette from "@/components/chrome/CommandPalette";
 import DevOverlay from "@/components/chrome/DevOverlay";
-import UiSandbox from "@/components/chrome/UiSandbox";
 import ScrollScene from "@/components/three/ScrollScene";
 
 // Font di-host sendiri (variable, subset latin) supaya build tidak pernah
@@ -149,8 +147,6 @@ export default function RootLayout({ children }) {
           <Footer />
           <FloatingNav />
           <BackToTop />
-          <IntroOverlay />
-          <UiSandbox />
           <CommandPalette />
           <DevOverlay />
         </Providers>

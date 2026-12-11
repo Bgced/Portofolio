@@ -105,6 +105,7 @@ export default function Contact() {
   return (
     <section id="contact" className="section-shell">
       <SectionHeading
+        index="06"
         kicker={t("contact.kicker")}
         title={t("contact.title")}
         accent={t("contact.accent")}

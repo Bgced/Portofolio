@@ -13,6 +13,7 @@ export default function SectionHeading({ index = "01", kicker = "", title, accen
   return (
     <Reveal className={`mb-8 sm:mb-10 ${className}`}>
       <p className="eyebrow">
+        {index ? <span className="eyebrow-index">{index} —</span> : null}
         {kicker || title}
       </p>
 

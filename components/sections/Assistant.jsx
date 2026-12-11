@@ -11,6 +11,7 @@ export default function Assistant() {
   return (
     <section id="assistant" className="section-shell">
       <SectionHeading
+        index="04"
         kicker={t("assistant.kicker")}
         title={t("assistant.title")}
         accent={t("assistant.accent")}

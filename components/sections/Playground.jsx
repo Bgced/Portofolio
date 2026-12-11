@@ -52,6 +52,7 @@ export default function Playground() {
   return (
     <section id="playground" className="section-shell">
       <SectionHeading
+        index="02"
         kicker={t("playground.kicker")}
         title={t("playground.title")}
         accent={t("playground.accent")}

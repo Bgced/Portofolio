@@ -4,7 +4,8 @@ import { ArrowUpRight, GitBranch } from "lucide-react";
 import Image from "next/image";
 import { InstagramIcon, LinkedInIcon, MailIcon } from "@/components/Icons";
 import { useLang } from "@/components/providers";
-import { PROFILE } from "@/lib/content";
+import { COUNT } from "@/lib/games";
+import { PROFILE, PROJECTS } from "@/lib/content";
 
 /**
  * Hero — nama besar kiri/kanan, foto potret di tengah, tombol sosial
@@ -19,6 +20,13 @@ const SOCIALS = [
 
 export default function Hero() {
   const { t } = useLang();
+
+  const liveProjects = PROJECTS.filter((project) => project.status === "LIVE").length;
+  const stats = [
+    { value: liveProjects, label: t("hero.statProjects") },
+    { value: COUNT.games, label: t("hero.statGames") },
+    { value: COUNT.tools, label: t("hero.statTools") },
+  ];
 
   const socialRow = (
     <div className="flex items-center gap-2.5">
@@ -86,6 +94,20 @@ export default function Hero() {
             {t("hero.play")}
           </a>
         </div>
+
+        {/* statistik — gaya hero-halo: angka besar + label mono */}
+        <dl className="mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-line pt-6">
+          {stats.map((stat) => (
+            <div key={stat.label}>
+              <dd className="font-display text-[clamp(1.8rem,4vw,2.8rem)] font-extrabold leading-none tracking-[-0.04em] text-ink">
+                {String(stat.value).padStart(2, "0")}
+              </dd>
+              <dt className="mt-2 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-muted">
+                {stat.label}
+              </dt>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
