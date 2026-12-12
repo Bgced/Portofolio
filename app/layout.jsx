@@ -105,6 +105,12 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
       className={`${instrument.variable} ${sora.variable} ${plex400.variable} ${plex600.variable}`}
     >
+      <head>
+        {/* Shim esbuild keepNames: script inline next-themes manggil __name() */}
+        <script
+          dangerouslySetInnerHTML={{ __html: "window.__name=window.__name||function(f){return f};" }}
+        />
+      </head>
       <body className="min-h-screen overflow-x-hidden bg-canvas text-ink antialiased">
         <script
           type="application/ld+json"
