@@ -18,9 +18,9 @@ export default function Page() {
       <Hero />
       <Marquee items={MARQUEE_STATUS} reverse duration={40} />
       <Marquee />
-      <About />
-      <Playground />
       <Projects />
+      <Playground />
+      <About />
       <Assistant />
       <Stack />
       <Contact />

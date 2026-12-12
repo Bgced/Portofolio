@@ -612,14 +612,38 @@ html[data-theme="dark"] .hero-name {
 
 .hero-photo {
   position: relative;
-  height: clamp(24rem, 62svh, 44rem);
-  width: auto;
-  aspect-ratio: 3 / 4;
+  width: 100%;
+  max-width: 27rem;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-radius: 22px;
+  border-radius: 28px;
   border: 1px solid var(--line);
   background: var(--surface);
-  box-shadow: 0 32px 64px -34px color-mix(in srgb, var(--accent) 26%, transparent);
+  box-shadow: var(--glow-lg);
+}
+
+/* scrim bawah biar caption kebaca */
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 45%, rgba(4, 6, 14, 0.78) 100%);
+}
+
+/* Baris judul kedua: outline (stroke), gaya referensi */
+.hero-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--text);
+}
+@media (max-width: 640px) {
+  .hero-outline {
+    -webkit-text-stroke-width: 1.5px;
+  }
+}
+html[data-theme="dark"] .hero-name .hero-outline {
+  text-shadow: none;
 }
 
 .hero-photo-frame {
