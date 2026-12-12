@@ -137,9 +137,11 @@ async function callGemini(messages, apiKey, model, prompt) {
 async function callOpenAI(messages, apiKey, model, prompt) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), PROVIDER_TIMEOUT_MS);
+  // Base URL bisa diganti (gateway OpenAI-compatible), default api.openai.com
+  const base = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/+$/, "");
 
   try {
-    const res = await fetch("https://api.openai.com/v1/chat/completions", {
+    const res = await fetch(`${base}/chat/completions`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

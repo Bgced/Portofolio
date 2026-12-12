@@ -7,6 +7,12 @@
 		"nodejs_compat",
 		"global_fetch_strictly_public"
 	],
+	"vars": {
+		// Gateway OpenAI-compatible (Gate) + model Nemotron Super VL.
+		// API key = secret OPENAI_API_KEY (bukan di repo).
+		"OPENAI_BASE_URL": "https://gateway.constellationgate.ai/v1",
+		"OPENAI_MODEL": "nvidia/nemotron-3-5-super-vl"
+	},
 	"assets": {
 		"directory": ".open-next/assets",
 		"binding": "ASSETS"

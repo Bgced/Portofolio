@@ -1,0 +1,11 @@
+# Salin ke .dev.vars (file asli tidak di-commit) lalu isi nilainya.
+# Semua opsional — tanpa key, Cekael AI jatuh ke brain lokal.
+NEXTJS_ENV=development
+OPENAI_API_KEY=
+OPENAI_BASE_URL=https://gateway.constellationgate.ai/v1
+OPENAI_MODEL=nvidia/nemotron-3-5-super-vl
+# Alternatif provider:
+GEMINI_API_KEY=
+GEMINI_MODEL=
+# Form kontak (build-time, NEXT_PUBLIC_*):
+NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=
