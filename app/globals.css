@@ -184,7 +184,7 @@ body {
 .celestial-bg {
   position: fixed;
   inset: 0;
-  z-index: -2;
+  z-index: 0;
   pointer-events: none;
   background:
     radial-gradient(ellipse 120% 90% at 79% 10%, rgba(255, 214, 163, 0.2), rgba(38, 32, 40, 0.32) 46%, transparent 76%),
@@ -205,7 +205,7 @@ html.light .celestial-bg {
 .backdrop {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   overflow: hidden;
 }
@@ -235,7 +235,7 @@ html.light .celestial-bg {
     linear-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.11) 1px, transparent 1px);
   background-size: 72px 72px;
-  opacity: 0.55;
+  opacity: 0.65;
   transform: translate3d(0, calc(var(--sy, 0) * -0.02px), 0);
 }
 
@@ -252,7 +252,7 @@ html.light .celestial-bg {
   );
   -webkit-mask-image: radial-gradient(circle, transparent 56%, #000 60% 68%, transparent 74%);
   mask-image: radial-gradient(circle, transparent 56%, #000 60% 68%, transparent 74%);
-  opacity: 0.72;
+  opacity: 0.85;
   animation: orbit-spin 90s linear infinite;
 }
 
