@@ -7,6 +7,7 @@ import Footer from "@/components/chrome/Footer";
 import BackToTop from "@/components/chrome/BackToTop";
 import CommandPalette from "@/components/chrome/CommandPalette";
 import DevOverlay from "@/components/chrome/DevOverlay";
+import Backdrop from "@/components/chrome/Backdrop";
 
 // Font di-host sendiri (variable, subset latin) supaya build tidak pernah
 // gagal karena request ke fonts.googleapis.com, dan first paint lebih cepat.
@@ -126,6 +127,7 @@ export default function RootLayout({ children }) {
         />
         <ThemeProviderClient>
           <div className="celestial-bg" aria-hidden="true" />
+          <Backdrop />
           <Providers>
             <a
               href="#main-content"

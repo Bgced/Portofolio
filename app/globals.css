@@ -198,6 +198,107 @@ html.light .celestial-bg {
     radial-gradient(ellipse 80% 60% at 10% 96%, rgba(255, 200, 120, 0.2), transparent 62%);
 }
 
+/* ------------------------------------------------------------------
+   Backdrop scroll: bintang (parallax), grid tipis, dua cincin orbit.
+   Semua di-composite; JS cuma set --sy sekali per frame.
+------------------------------------------------------------------- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.backdrop > span {
+  position: absolute;
+  display: block;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.backdrop-stars {
+  inset: -25% -10%;
+  background-image:
+    radial-gradient(circle, rgba(255, 214, 163, 0.5) 1.2px, transparent 1.6px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.26) 1px, transparent 1.4px);
+  background-size: 190px 190px, 280px 280px;
+  background-position: 0 0, 40px 60px;
+  opacity: 0.55;
+  transform: translate3d(0, calc(var(--sy, 0) * -0.06px), 0);
+}
+
+.backdrop-grid {
+  inset: -20%;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+  opacity: 0.35;
+  transform: translate3d(0, calc(var(--sy, 0) * -0.02px), 0);
+}
+
+.backdrop-orbit {
+  top: 8%;
+  left: 60%;
+  width: min(80vmax, 1200px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    color-mix(in srgb, var(--accent) 9%, transparent) 0deg 0.6deg,
+    transparent 0.6deg 3.2deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 60%, #000 63% 66%, transparent 69%);
+  mask-image: radial-gradient(circle, transparent 60%, #000 63% 66%, transparent 69%);
+  opacity: 0.45;
+  animation: orbit-spin 90s linear infinite;
+}
+
+.backdrop-orbit--2 {
+  top: auto;
+  bottom: -20%;
+  left: -14%;
+  width: min(70vmax, 900px);
+  opacity: 0.3;
+  animation-duration: 130s;
+  animation-direction: reverse;
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+html.light .backdrop-stars {
+  opacity: 0.3;
+  background-image:
+    radial-gradient(circle, rgba(120, 84, 40, 0.35) 1.2px, transparent 1.6px),
+    radial-gradient(circle, rgba(23, 19, 14, 0.16) 1px, transparent 1.4px);
+}
+html.light .backdrop-grid {
+  opacity: 0.22;
+  background-image:
+    linear-gradient(rgba(23, 19, 14, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 19, 14, 0.06) 1px, transparent 1px);
+}
+
+@media (max-width: 640px) {
+  .backdrop-stars {
+    opacity: 0.4;
+  }
+  .backdrop-orbit {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop-orbit {
+    animation: none;
+  }
+}
+
 /* Spiral di belakang nama hero — 60fps karena cuma rotate (compositor) */
 .hero-name-wrap {
   position: relative;
@@ -221,9 +322,26 @@ html.light .celestial-bg {
     );
   -webkit-mask-image: radial-gradient(ellipse 60% 66% at 30% 46%, #000 10%, transparent 74%);
   mask-image: radial-gradient(ellipse 60% 66% at 30% 46%, #000 10%, transparent 74%);
-  animation: hero-spiral 45s linear infinite;
+  animation: hero-spiral 18s linear infinite;
   will-change: transform;
   backface-visibility: hidden;
+}
+
+/* Lapisan kedua, puter balik arah biar geraknya jelas kebaca */
+.hero-name-glow::after {
+  content: "";
+  position: absolute;
+  inset: 14% 10%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    color-mix(in srgb, var(--accent-2) 10%, transparent) 0deg 0.7deg,
+    transparent 0.7deg 4deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 34%, #000 52%, transparent 72%);
+  mask-image: radial-gradient(circle, transparent 34%, #000 52%, transparent 72%);
+  animation: hero-spiral 26s linear infinite reverse;
+  pointer-events: none;
 }
 
 @keyframes hero-spiral {
