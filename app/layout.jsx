@@ -126,6 +126,8 @@ export default function RootLayout({ children }) {
           }}
         />
         <ThemeProviderClient>
+          <div className="celestial-bg" aria-hidden="true" />
+          <div className="spiral-layer" aria-hidden="true" />
           <Providers>
             <a
               href="#main-content"

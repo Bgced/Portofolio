@@ -28,7 +28,7 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-canvas/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-line bg-canvas/95">
       <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center justify-between gap-3 px-5 sm:px-7">
         {/* nama */}
         <a href="#home" onClick={() => setOpen(false)} className="flex shrink-0 items-center gap-2.5">

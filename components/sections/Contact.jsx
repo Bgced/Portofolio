@@ -36,7 +36,7 @@ const VCARD = [
   "ORG:Universitas Negeri Yogyakarta",
   "TITLE:Front-End Developer",
   "TEL;TYPE=CELL:+628****7113",
-  "EMAIL:cekaell3@gmail.com",
+  "EMAIL:bgced00@gmail.com",
   "URL:https://cekael.my.id",
   "END:VCARD",
 ].join("\n");

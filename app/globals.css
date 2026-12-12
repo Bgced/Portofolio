@@ -145,11 +145,6 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   background-color: var(--bg);
-  background-image:
-    radial-gradient(ellipse 120% 90% at 79% 10%, rgba(255, 214, 163, 0.2), rgba(38, 32, 40, 0.32) 46%, transparent 76%),
-    radial-gradient(ellipse 80% 60% at 10% 96%, rgba(255, 200, 120, 0.07), transparent 62%);
-  background-repeat: no-repeat;
-  background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -180,6 +175,71 @@ body {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------
+   Latar kosmik + spiral. Dua layer fixed yang cuma pakai transform
+   (compositor), jadi scroll tetap 60fps — tanpa background-attachment.
+------------------------------------------------------------------- */
+.celestial-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 120% 90% at 79% 10%, rgba(255, 214, 163, 0.2), rgba(38, 32, 40, 0.32) 46%, transparent 76%),
+    radial-gradient(ellipse 80% 60% at 10% 96%, rgba(255, 200, 120, 0.07), transparent 62%);
+  transform: translateZ(0);
+  will-change: transform;
+}
+html.light .celestial-bg {
+  background:
+    radial-gradient(ellipse 120% 90% at 79% 8%, rgba(255, 214, 163, 0.45), transparent 62%),
+    radial-gradient(ellipse 80% 60% at 10% 96%, rgba(255, 200, 120, 0.2), transparent 62%);
+}
+
+.spiral-layer {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: min(140vmax, 1900px);
+  aspect-ratio: 1;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.45;
+  background: repeating-conic-gradient(
+    from 0deg,
+    color-mix(in srgb, var(--accent) 9%, transparent) 0deg 1.2deg,
+    transparent 1.2deg 3.6deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 22%, #000 48%, transparent 74%);
+  mask-image: radial-gradient(circle, transparent 22%, #000 48%, transparent 74%);
+  animation: spiral-spin 60s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@keyframes spiral-spin {
+  from {
+    transform: translate3d(-50%, -50%, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(-50%, -50%, 0) rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .spiral-layer {
+    opacity: 0.28;
+    width: 150vmax;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spiral-layer {
+    animation: none;
+    transform: translate3d(-50%, -50%, 0);
+  }
 }
 
 /* ------------------------------------------------------------------

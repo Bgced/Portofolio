@@ -52,7 +52,7 @@ export default function ContactForm() {
     if (!configured) {
       const subject = `[Portfolio] ${topicLabel(form.topic)} — ${form.name}`;
       const body = `${form.message}\n\n— ${form.name} (${form.email})`;
-      window.location.href = `mailto:cekaell3@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = `mailto:bgced00@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       setStatus("fallback");
       setNote(
         en
