@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 const MAX_MESSAGES = 10;
 const MAX_USER_CHARS = 500; // batas input user (A9)
 const MAX_HISTORY_CHARS = 1200; // batas teks per pesan lama (konteks)
-const PROVIDER_TIMEOUT_MS = 12000;
+const PROVIDER_TIMEOUT_MS = 25000;
 
 // Rate limit per IP: 10 request / menit. Catatan: Map in-memory ini per
 // instance (Vercel serverless), jadi sifatnya best-effort — cukup buat
