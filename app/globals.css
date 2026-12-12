@@ -769,6 +769,20 @@ html.dark .hero-name .hero-outline {
   animation-play-state: paused;
 }
 
+/* Hormati prefers-reduced-motion: pita berhenti, scroll jadi instan */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .social-circle:hover,
+  .btn:hover {
+    transform: none;
+  }
+}
+
 @keyframes blink {
   0%, 49% { opacity: 1; }
   50%, 100% { opacity: 0; }
