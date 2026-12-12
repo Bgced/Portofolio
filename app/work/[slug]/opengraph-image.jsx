@@ -34,8 +34,8 @@ export default function Image({ params }) {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              border: "2px solid #7C86FF",
-              color: "#7C86FF",
+              border: "2px solid #FFC878",
+              color: "#FFC878",
               fontSize: 18,
               fontWeight: 700,
             }}
@@ -48,7 +48,7 @@ export default function Image({ params }) {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 26, color: "#7C86FF", letterSpacing: "0.12em" }}>
+          <div style={{ fontSize: 26, color: "#FFC878", letterSpacing: "0.12em" }}>
             {project.code}
             {project.year ? ` · ${project.year}` : ""}
           </div>

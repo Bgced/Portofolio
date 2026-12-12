@@ -86,14 +86,15 @@ export const metadata = {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/favicon32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon180.png", sizes: "180x180", type: "image/png" },
     ],
-    apple: "/favicon48.png",
+    apple: "/favicon180.png",
   },
 };
 
 export const viewport = {
   // default dark; ThemeProviderClient meng-update meta ini saat tema berubah
-  themeColor: "#05080B",
+  themeColor: "#060608",
   width: "device-width",
   initialScale: 1,
 };

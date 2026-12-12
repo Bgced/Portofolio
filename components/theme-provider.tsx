@@ -10,7 +10,7 @@ function ThemeColorMeta() {
   useEffect(() => {
     const meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) return;
-    meta.setAttribute("content", resolvedTheme === "light" ? "#F4FBFC" : "#05080B");
+    meta.setAttribute("content", resolvedTheme === "light" ? "#FCF8F2" : "#060608");
   }, [resolvedTheme]);
 
   return null;
