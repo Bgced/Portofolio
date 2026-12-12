@@ -26,8 +26,8 @@ const SKILLS: Skill[] = [
       "App Router, server component, API route. Portfolio ini sendiri pakai Next.js, dari halaman /card sampai endpoint AI.",
     enDesc:
       "App Router, server components, API routes. This portfolio itself runs on Next.js, from the /card page to the AI endpoint.",
-    idUsed: "cekael.vercel.app · electricalcekael",
-    enUsed: "cekael.vercel.app · electricalcekael",
+    idUsed: "cekael.my.id · electricalcekael",
+    enUsed: "cekael.my.id · electricalcekael",
   },
   {
     id: "typescript",

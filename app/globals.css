@@ -1,32 +1,39 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   PAPER EDITORIAL — light-first: kertas putih, tinta hitam, satu
-   aksen biru buat highlight & link. Dark mode netral hitam pekat
-   di <html data-theme="dark"> (ramah AMOLED), teks terang cukup
-   kontras di IPS.
+   DESIGN TOKENS — dua mode didesain sendiri.
+   Dark (utama): bg #05080B, surface #0C1218, text #E6F7FB,
+   muted #8FA3AE, accent #22D3EE, border #1B2A33.
+   Light: bg #F4FBFC, surface #FFFFFF, text #0B1218,
+   muted #4B5B66, accent #0E7490, border #D5E5EB.
+   Nama spec (--text-muted, --accent-strong, --border, --glow)
+   dipakai bareng nama lama biar semua komponen ikut token.
 ------------------------------------------------------------------- */
 :root {
-  --bg: #FAFAFA;
-  --bg-soft: #F2F2F4;
-  --surface: #FFFFFF;
-  --surface-2: #F4F4F6;
-  --surface-solid: #FFFFFF;
-  --text: #0B0B0D;
-  --muted: #6B7280;
-  --line: #E4E4E8;
-  --line-soft: #EDEDF0;
-  --accent: #111113;
-  --accent-hover: #2F2F33;
-  --accent-2: #2563EB;
-  --accent-ink: #FFFFFF;
-  --accent-soft: color-mix(in srgb, var(--accent-2) 10%, transparent);
-  --glow-sm: 0 1px 2px rgba(11, 11, 13, 0.06), 0 10px 26px -14px rgba(11, 11, 13, 0.22);
-  --glow-lg: 0 28px 70px -34px rgba(11, 11, 13, 0.28);
+  --bg: #05080B;
+  --bg-soft: #03060A;
+  --surface: #0C1218;
+  --surface-2: #121C24;
+  --surface-solid: #0C1218;
+  --text: #E6F7FB;
+  --text-muted: #8FA3AE;
+  --muted: #8FA3AE;
+  --accent: #22D3EE;
+  --accent-strong: #67E8F9;
+  --accent-hover: #67E8F9;
+  --accent-2: #22D3EE;
+  --accent-ink: #04141A;
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --border: #1B2A33;
+  --line: #1B2A33;
+  --line-soft: #16232B;
+  --glow: 0 0 0 1px #22d3ee33, 0 12px 34px -12px #22d3ee55;
+  --glow-sm: 0 0 0 1px #22d3ee33, 0 12px 34px -12px #22d3ee55;
+  --glow-lg: 0 28px 80px -34px #22d3ee4d;
   --glass-blur: blur(18px) saturate(1.25);
-  --grid: rgba(11, 11, 13, 0.05);
-  --danger: #DC2626;
-  --ok: #16A34A;
+  --grid: rgba(230, 247, 251, 0.05);
+  --danger: #FF6B6B;
+  --ok: #4ADE9B;
   --radius-card: 18px;
   --radius-sm: 8px;
   /* Kartu: radius ganda + garis rambut turunan token. */
@@ -37,39 +44,43 @@
   --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-sora), var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
-  color-scheme: light;
-}
-
-/* ------------------------------------------------------------------
-   DARK MODE — netral hitam (AMOLED-friendly), aksen terang buat link.
-------------------------------------------------------------------- */
-html[data-theme="dark"] {
-  --bg: #0A0A0B;
-  --bg-soft: #050506;
-  --surface: #141417;
-  --surface-2: #1C1C20;
-  --surface-solid: #141417;
-  --text: #F4F4F5;
-  --muted: #9CA3AF;
-  --line: #27272A;
-  --line-soft: #1E1E21;
-  --accent: #F4F4F5;
-  --accent-hover: #D4D4D8;
-  --accent-2: #93C5FD;
-  --accent-ink: #0A0A0B;
-  --accent-soft: color-mix(in srgb, var(--accent-2) 14%, transparent);
-  --glow-sm: 0 0 0 1px rgba(244, 244, 245, 0.06), 0 10px 26px -14px rgba(0, 0, 0, 0.8);
-  --glow-lg: 0 28px 70px -34px rgba(0, 0, 0, 0.9);
-  --grid: rgba(244, 244, 245, 0.05);
-  --danger: #FF6B5E;
-  --ok: #4ADE9B;
-  --card-hairline: color-mix(in srgb, var(--text) 14%, transparent);
-  --card-hairline-soft: color-mix(in srgb, var(--text) 8%, transparent);
   color-scheme: dark;
 }
 
+/* ------------------------------------------------------------------
+   LIGHT MODE — kanvas sejuk, tanpa neon: shadow lembut doang.
+------------------------------------------------------------------- */
+html.light {
+  --bg: #F4FBFC;
+  --bg-soft: #EAF5F8;
+  --surface: #FFFFFF;
+  --surface-2: #F0F7FA;
+  --surface-solid: #FFFFFF;
+  --text: #0B1218;
+  --text-muted: #4B5B66;
+  --muted: #4B5B66;
+  --accent: #0E7490;
+  --accent-strong: #0A5B6E;
+  --accent-hover: #0A5B6E;
+  --accent-2: #0E7490;
+  --accent-ink: #FFFFFF;
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+  --border: #D5E5EB;
+  --line: #D5E5EB;
+  --line-soft: #E3EFF4;
+  --glow: 0 1px 2px rgba(11, 18, 24, 0.06), 0 12px 28px -16px rgba(11, 18, 24, 0.22);
+  --glow-sm: 0 1px 2px rgba(11, 18, 24, 0.06), 0 12px 28px -16px rgba(11, 18, 24, 0.22);
+  --glow-lg: 0 24px 60px -34px rgba(11, 18, 24, 0.25);
+  --grid: rgba(11, 18, 24, 0.05);
+  --danger: #C2352A;
+  --ok: #0E7A46;
+  --card-hairline: color-mix(in srgb, var(--text) 14%, transparent);
+  --card-hairline-soft: color-mix(in srgb, var(--text) 8%, transparent);
+  color-scheme: light;
+}
+
 ::selection {
-  background: color-mix(in srgb, var(--accent-2) 28%, transparent);
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
   color: var(--text);
 }
 ::-webkit-scrollbar-thumb {
@@ -84,6 +95,14 @@ html[data-theme="dark"] {
   --font-display: var(--font-sora), var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
 
+  /* token spec */
+  --color-bg: var(--bg);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-accent-strong: var(--accent-strong);
+
+  /* alias lama biar komponen lama ikut tema */
   --color-canvas: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
@@ -112,9 +131,14 @@ summary {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 24px;
+  scroll-padding-top: 84px;
   background: var(--bg);
   overflow-x: hidden;
+}
+
+/* Anchor section nggak ketutup header sticky */
+section[id] {
+  scroll-margin-top: 84px;
 }
 
 body {
@@ -149,7 +173,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-hover);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -599,7 +623,7 @@ body {
   white-space: nowrap;
   color: var(--text);
 }
-html[data-theme="dark"] .hero-name {
+html.dark .hero-name {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65), 0 2px 22px rgba(0, 0, 0, 0.55);
 }
 
@@ -642,7 +666,7 @@ html[data-theme="dark"] .hero-name {
     -webkit-text-stroke-width: 1.5px;
   }
 }
-html[data-theme="dark"] .hero-name .hero-outline {
+html.dark .hero-name .hero-outline {
   text-shadow: none;
 }
 

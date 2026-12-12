@@ -92,7 +92,7 @@ export const PROJECTS: Project[] = [
       id: "Situs yang lagi kamu buka, plus 9 game dan tool yang semuanya jalan.",
       en: "The site you're on right now, plus 9 games and tools that all run.",
     },
-    links: { live: "https://cekael.vercel.app", repo: TODO },
+    links: { live: "https://cekael.my.id", repo: TODO },
   },
   {
     slug: "sela-coffee",

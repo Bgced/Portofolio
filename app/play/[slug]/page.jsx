@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { CATALOG, CATALOG_BY_ID } from "@/lib/games";
 import PlaySurface from "@/components/playground/PlaySurface";
 
-const SITE_URL = "https://cekael.vercel.app";
+const SITE_URL = "https://cekael.my.id";
 
 export function generateStaticParams() {
   return CATALOG.map((item) => ({ slug: item.id }));

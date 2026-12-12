@@ -31,7 +31,7 @@ export default function Footer() {
 
   return (
     <footer className="relative z-10 border-t border-line bg-canvas">
-      <div className="mx-auto w-full max-w-[1180px] px-4 pb-24 pt-10 sm:px-7 sm:pb-28 sm:pt-12">
+      <div className="mx-auto w-full max-w-[1180px] px-4 pb-10 pt-10 sm:px-7 sm:pb-12 sm:pt-12">
         <div className="grid gap-8 lg:grid-cols-[1.2fr_2fr]">
           {/* identitas */}
           <div className="max-w-sm">

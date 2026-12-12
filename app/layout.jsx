@@ -1,7 +1,8 @@
 import localFont from "next/font/local";
 import "./globals.css";
 import { Providers } from "@/components/providers";
-import FloatingNav from "@/components/chrome/FloatingNav";
+import ThemeProviderClient from "@/components/theme-provider";
+import Header from "@/components/chrome/Header";
 import Footer from "@/components/chrome/Footer";
 import ScrollProgress from "@/components/chrome/ScrollProgress";
 import BackToTop from "@/components/chrome/BackToTop";
@@ -17,7 +18,6 @@ const instrument = localFont({
   weight: "400 700",
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
-
 const plex400 = localFont({
   src: "./fonts/ibm-plex-mono-400-latin.woff2",
   variable: "--font-plex-400",
@@ -25,7 +25,6 @@ const plex400 = localFont({
   weight: "400",
   fallback: ["ui-monospace", "SFMono-Regular", "monospace"],
 });
-
 const sora = localFont({
   src: "./fonts/sora-latin.woff2",
   variable: "--font-sora",
@@ -33,7 +32,6 @@ const sora = localFont({
   weight: "400 800",
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
-
 const plex600 = localFont({
   src: "./fonts/ibm-plex-mono-600-latin.woff2",
   variable: "--font-plex-600",
@@ -42,7 +40,7 @@ const plex600 = localFont({
   fallback: ["ui-monospace", "SFMono-Regular", "monospace"],
 });
 
-const SITE_URL = "https://cekael.vercel.app";
+const SITE_URL = "https://cekael.my.id";
 const SITE_TITLE = "Cedric Kilian — Front-End Developer Portfolio";
 const SITE_DESC =
   "Cedric Kilian, front-end developer and Electrical Engineering student at UNY. I build sites that run smooth on cheap phones, plus interactive tools for electrical concepts.";
@@ -94,7 +92,8 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#FAFAFA",
+  // default dark; ThemeProviderClient meng-update meta ini saat tema berubah
+  themeColor: "#05080B",
   width: "device-width",
   initialScale: 1,
 };
@@ -102,20 +101,10 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html
-      lang="en"
-      data-theme="light"
-      className={`${instrument.variable} ${sora.variable} ${plex400.variable} ${plex600.variable}`}
+      lang="id"
       suppressHydrationWarning
+      className={`${instrument.variable} ${sora.variable} ${plex400.variable} ${plex600.variable}`}
     >
-      <head>
-        {/* Pre-paint: terapkan tema tersimpan sebelum paint pertama (tanpa kedip) */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              'try{var t=localStorage.getItem("cekael.theme.v1");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}',
-          }}
-        />
-      </head>
       <body className="min-h-screen overflow-x-hidden bg-canvas text-ink antialiased">
         <script
           type="application/ld+json"
@@ -136,15 +125,26 @@ export default function RootLayout({ children }) {
             }),
           }}
         />
-        <Providers>
-          <ScrollProgress />
-          <main className="relative z-10">{children}</main>
-          <Footer />
-          <FloatingNav />
-          <BackToTop />
-          <CommandPalette />
-          <DevOverlay />
-        </Providers>
+        <ThemeProviderClient>
+          <Providers>
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:border focus:border-accent focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:text-ink"
+            >
+              Lewati ke konten utama
+            </a>
+
+            <ScrollProgress />
+            <Header />
+            <main id="main-content" className="relative z-10">
+              {children}
+            </main>
+            <Footer />
+            <BackToTop />
+            <CommandPalette />
+            <DevOverlay />
+          </Providers>
+        </ThemeProviderClient>
       </body>
     </html>
   );

@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { PROJECTS, PROJECTS_BY_SLUG } from "@/lib/projects";
 import WorkDetail from "@/components/work/WorkDetail";
 
-const SITE_URL = "https://cekael.vercel.app";
+const SITE_URL = "https://cekael.my.id";
 
 export function generateStaticParams() {
   return PROJECTS.map((project) => ({ slug: project.slug }));

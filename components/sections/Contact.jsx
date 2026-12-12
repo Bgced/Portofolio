@@ -37,7 +37,7 @@ const VCARD = [
   "TITLE:Front-End Developer",
   "TEL;TYPE=CELL:+628****7113",
   "EMAIL:cekaell3@gmail.com",
-  "URL:https://cekael.vercel.app",
+  "URL:https://cekael.my.id",
   "END:VCARD",
 ].join("\n");
 

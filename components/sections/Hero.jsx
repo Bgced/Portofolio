@@ -48,7 +48,9 @@ export default function Hero() {
               <span className="hero-outline block">{t("hero.line2")}.</span>
             </h1>
 
-            <p className="mt-7 max-w-[52ch] text-[1rem] leading-relaxed text-muted">
+            <p className="mt-4 text-[1.05rem] font-semibold text-ink">Front-End Developer</p>
+
+            <p className="mt-3 max-w-[52ch] text-[1rem] leading-relaxed text-muted">
               {t("hero.status")}
             </p>
 

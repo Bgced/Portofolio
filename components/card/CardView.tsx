@@ -259,7 +259,7 @@ export default function CardView() {
               className="font-mono text-[0.56rem] uppercase tracking-[0.16em] opacity-70"
               style={{ color: theme.muted }}
             >
-              {en ? "made at cekael.vercel.app" : "dibuat di cekael.vercel.app"}
+              {en ? "made at cekael.my.id" : "dibuat di cekael.my.id"}
             </p>
           </div>
         </div>

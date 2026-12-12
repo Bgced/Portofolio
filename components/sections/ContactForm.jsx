@@ -79,7 +79,7 @@ export default function ContactForm() {
         body: JSON.stringify({
           access_key: accessKey,
           subject: `[Portfolio] ${topicLabel(form.topic)} — ${form.name}`,
-          from_name: "cekael.vercel.app",
+          from_name: "cekael.my.id",
           name: form.name,
           email: form.email,
           topic: topicLabel(form.topic),

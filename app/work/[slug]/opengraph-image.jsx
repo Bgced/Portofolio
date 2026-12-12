@@ -43,7 +43,7 @@ export default function Image({ params }) {
             CK
           </div>
           <div style={{ fontSize: 24, color: "#9AA0A6", letterSpacing: "0.14em" }}>
-            cekael.vercel.app
+            cekael.my.id
           </div>
         </div>
 
