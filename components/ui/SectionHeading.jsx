@@ -18,15 +18,11 @@ export default function SectionHeading({ index = "01", kicker = "", title, accen
       </p>
 
       <h2 className="display-title mt-4 max-w-3xl text-[clamp(2.1rem,6vw,4.4rem)]">
-        <span className="hologram" data-holo={title}>
-          {title}
-        </span>
+        <span>{title}</span>
         {accent ? (
           <>
             {" "}
-            <span className="hologram text-accent-2" data-holo={accent}>
-              {accent}
-            </span>
+            <span className="text-accent-2">{accent}</span>
           </>
         ) : null}
       </h2>

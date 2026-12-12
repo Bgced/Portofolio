@@ -11,7 +11,7 @@ const STORAGE_KEY = "cekael.theme.v1";
  * Pre-paint script di root layout baca key yang sama biar nggak ada kedip.
  */
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState("dark");
+  const [theme, setTheme] = useState("light");
 
   useEffect(() => {
     try {

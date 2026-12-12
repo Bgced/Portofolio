@@ -7,7 +7,6 @@ import ScrollProgress from "@/components/chrome/ScrollProgress";
 import BackToTop from "@/components/chrome/BackToTop";
 import CommandPalette from "@/components/chrome/CommandPalette";
 import DevOverlay from "@/components/chrome/DevOverlay";
-import ScrollScene from "@/components/three/ScrollScene";
 
 // Font di-host sendiri (variable, subset latin) supaya build tidak pernah
 // gagal karena request ke fonts.googleapis.com, dan first paint lebih cepat.
@@ -95,7 +94,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#0B0C0E",
+  themeColor: "#FAFAFA",
   width: "device-width",
   initialScale: 1,
 };
@@ -104,7 +103,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="light"
       className={`${instrument.variable} ${sora.variable} ${plex400.variable} ${plex600.variable}`}
       suppressHydrationWarning
     >
@@ -138,10 +137,6 @@ export default function RootLayout({ children }) {
           }}
         />
         <Providers>
-          {/* Satu canvas 3D persistent buat seluruh halaman (fixed, z-0, pointer-events-none) */}
-          <ScrollScene />
-          <div className="scene-vignette" aria-hidden="true" />
-
           <ScrollProgress />
           <main className="relative z-10">{children}</main>
           <Footer />

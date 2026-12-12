@@ -1,34 +1,33 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   NAVY GLASS — referensi rochwidias: kanvas navy pekat, permukaan
-   translusen blur, aksen biru listrik + cyan. Nama token lama
-   dipertahankan supaya komponen lama tetap jalan.
+   PAPER EDITORIAL — light-first: kertas putih, tinta hitam, satu
+   aksen biru buat highlight & link. Dark mode netral hitam pekat
+   di <html data-theme="dark"> (ramah AMOLED), teks terang cukup
+   kontras di IPS.
 ------------------------------------------------------------------- */
-/* Warna disetel buat dua layar: AMOLED (navy pekat, nyaris hitam) dan
-   IPS (kontras teks cukup, muted nggak keputih-putihan). */
 :root {
-  --bg: #03071A;
-  --bg-soft: #02050F;
-  --surface: #1226548c;
-  --surface-2: #1e387473;
-  --surface-solid: #0a1734;
-  --text: #EEF3FF;
-  --muted: #93A8CE;
-  --line: #78aaff29;
-  --line-soft: #78aaff1f;
-  --accent: #2F6BFF;
-  --accent-hover: #4A80FF;
-  --accent-2: #38D6FF;
+  --bg: #FAFAFA;
+  --bg-soft: #F2F2F4;
+  --surface: #FFFFFF;
+  --surface-2: #F4F4F6;
+  --surface-solid: #FFFFFF;
+  --text: #0B0B0D;
+  --muted: #6B7280;
+  --line: #E4E4E8;
+  --line-soft: #EDEDF0;
+  --accent: #111113;
+  --accent-hover: #2F2F33;
+  --accent-2: #2563EB;
   --accent-ink: #FFFFFF;
-  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
-  --glow-sm: 0 0 0 1px #38d6ff24, 0 6px 28px -8px #2f6bff61;
-  --glow-lg: 0 28px 90px -28px #2f6bff8c;
+  --accent-soft: color-mix(in srgb, var(--accent-2) 10%, transparent);
+  --glow-sm: 0 1px 2px rgba(11, 11, 13, 0.06), 0 10px 26px -14px rgba(11, 11, 13, 0.22);
+  --glow-lg: 0 28px 70px -34px rgba(11, 11, 13, 0.28);
   --glass-blur: blur(18px) saturate(1.25);
-  --grid: rgba(234, 241, 255, 0.05);
-  --danger: #FF6B5E;
-  --ok: #4ADE9B;
-  --radius-card: 20px;
+  --grid: rgba(11, 11, 13, 0.05);
+  --danger: #DC2626;
+  --ok: #16A34A;
+  --radius-card: 18px;
   --radius-sm: 8px;
   /* Kartu: radius ganda + garis rambut turunan token. */
   --card-shell-radius: 18px;
@@ -38,46 +37,45 @@
   --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-sora), var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
-  color-scheme: dark;
-}
-
-/* ------------------------------------------------------------------
-   WHITE MODE — override token di <html data-theme="light">.
-   Kanvas kertas, teks tinta, aksen indigo pekat biar tetap kebaca
-   di layar IPS terang. Tanpa glow, tanpa bayangan gelap.
-------------------------------------------------------------------- */
-html[data-theme="light"] {
-  --bg: #F4F7FF;
-  --bg-soft: #E9EEFB;
-  --surface: #FFFFFFe6;
-  --surface-2: #EDF2FF;
-  --surface-solid: #FFFFFF;
-  --text: #0B1740;
-  --muted: #4C5E8C;
-  --line: #1a3ecc24;
-  --line-soft: #1a3ecc14;
-  --accent: #2F6BFF;
-  --accent-hover: #2457D6;
-  --accent-2: #0C8DC4;
-  --accent-ink: #FFFFFF;
-  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
-  --glow-sm: 0 0 0 1px #2f6bff24, 0 6px 24px -10px #2f6bff4d;
-  --glow-lg: 0 24px 70px -30px #2f6bff5c;
-  --danger: #D6453A;
-  --ok: #178A54;
-  --card-hairline: color-mix(in srgb, var(--text) 14%, transparent);
-  --card-hairline-soft: color-mix(in srgb, var(--text) 8%, transparent);
   color-scheme: light;
 }
 
-html[data-theme="light"] ::selection {
-  background: color-mix(in srgb, var(--accent) 24%, transparent);
+/* ------------------------------------------------------------------
+   DARK MODE — netral hitam (AMOLED-friendly), aksen terang buat link.
+------------------------------------------------------------------- */
+html[data-theme="dark"] {
+  --bg: #0A0A0B;
+  --bg-soft: #050506;
+  --surface: #141417;
+  --surface-2: #1C1C20;
+  --surface-solid: #141417;
+  --text: #F4F4F5;
+  --muted: #9CA3AF;
+  --line: #27272A;
+  --line-soft: #1E1E21;
+  --accent: #F4F4F5;
+  --accent-hover: #D4D4D8;
+  --accent-2: #93C5FD;
+  --accent-ink: #0A0A0B;
+  --accent-soft: color-mix(in srgb, var(--accent-2) 14%, transparent);
+  --glow-sm: 0 0 0 1px rgba(244, 244, 245, 0.06), 0 10px 26px -14px rgba(0, 0, 0, 0.8);
+  --glow-lg: 0 28px 70px -34px rgba(0, 0, 0, 0.9);
+  --grid: rgba(244, 244, 245, 0.05);
+  --danger: #FF6B5E;
+  --ok: #4ADE9B;
+  --card-hairline: color-mix(in srgb, var(--text) 14%, transparent);
+  --card-hairline-soft: color-mix(in srgb, var(--text) 8%, transparent);
+  color-scheme: dark;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent-2) 28%, transparent);
   color: var(--text);
 }
-html[data-theme="light"] ::-webkit-scrollbar-thumb {
-  background: #D4D4DA;
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
 }
-html[data-theme="light"] ::-webkit-scrollbar-track {
+::-webkit-scrollbar-track {
   background: var(--bg);
 }
 
@@ -123,11 +121,6 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   background-color: var(--bg);
-  background-image:
-    radial-gradient(ellipse 70% 55% at 50% -10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
-    radial-gradient(ellipse 55% 45% at 85% 15%, color-mix(in srgb, var(--accent-2) 8%, transparent), transparent 65%);
-  background-repeat: no-repeat;
-  background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -200,10 +193,10 @@ body {
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent-2);
+  color: var(--text);
 }
 .eyebrow .eyebrow-index {
-  color: var(--muted);
+  color: var(--accent-2);
 }
 
 /* Headline editorial: tegas, rapat, tanpa glow */
@@ -212,12 +205,6 @@ body {
   font-weight: 800;
   letter-spacing: -0.035em;
   line-height: 0.98;
-  color: var(--text);
-}
-
-/* Judul besar: solid, tanpa flicker/chromatic split */
-.hologram {
-  position: relative;
   color: var(--text);
 }
 
@@ -294,7 +281,7 @@ body {
    Shell (kaca tipis) + surface (cekung) = bezel ganda, bukan kotak HTML.
    Hanya transform/opacity yang dianimasikan; glow & deck di-clip shell.
 ------------------------------------------------------------------- */
-/* Kartu glass — referensi: blur(18px) + border biru translusen + glow */
+/* Kartu kertas — bayang lembut, garis tipis, tanpa blur/glass */
 .card-shell {
   position: relative;
   isolation: isolate;
@@ -305,9 +292,7 @@ body {
   padding: 0;
   border-radius: var(--radius-card);
   border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  background: var(--surface);
   box-shadow: var(--glow-sm);
   text-align: left;
   transition: border-color 320ms ease, box-shadow 320ms ease;
@@ -613,10 +598,9 @@ body {
   letter-spacing: -0.05em;
   white-space: nowrap;
   color: var(--text);
-  text-shadow: 0 1px 3px #02050f8c, 0 2px 24px #2f6bff4d;
 }
-html[data-theme="light"] .hero-name {
-  text-shadow: 0 1px 3px #ffffffb3, 0 2px 18px #2f6bff33;
+html[data-theme="dark"] .hero-name {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65), 0 2px 22px rgba(0, 0, 0, 0.55);
 }
 
 /* Desktop: nama di kiri/kanan foto — ukuran ikut lebar layar biar nggak nabrak */
