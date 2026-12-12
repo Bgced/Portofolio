@@ -43,10 +43,13 @@ export default function Hero() {
         <div className="mt-8 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
           {/* kiri: judul & copy, rata kiri */}
           <div className="min-w-0">
-            <h1 className="hero-name" aria-label={PROFILE.name}>
-              <span className="block">{t("hero.line1")}</span>
-              <span className="hero-outline block">{t("hero.line2")}.</span>
-            </h1>
+            <div className="hero-name-wrap">
+              <span aria-hidden="true" className="hero-name-glow" />
+              <h1 className="hero-name relative z-10" aria-label={PROFILE.name}>
+                <span className="block">{t("hero.line1")}</span>
+                <span className="hero-outline block">{t("hero.line2")}.</span>
+              </h1>
+            </div>
 
             <p className="mt-4 text-[1.05rem] font-semibold text-ink">Front-End Developer</p>
 

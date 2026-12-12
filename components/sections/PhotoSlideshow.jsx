@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 
-/* Foto ganti tiap 4 detik, transisi crossfade halus (700ms).
-   Selalu auto-putar; prefers-reduced-motion cuma bikin transisi instan
-   (motion-reduce:transition-none), fotonya tetap berganti. */
+/* Foto ganti tiap 4,5 detik dengan transisi halus: foto baru masuk
+   sambil zoom-out (1.12 -> 1.02) lalu drift pelan, foto lama memudar
+   900ms. Semua transform/opacity (compositor) biar tetap 60fps.
+   Reduced-motion: foto tetap berganti, tanpa animasi. */
 const PHOTOS = [
   "/photos/photo-7-19e74535.webp",
   "/photos/photo-5-9171043e.webp",
@@ -16,12 +17,11 @@ const PHOTOS = [
   "/photos/photo-4-ef9e6933.webp",
 ];
 
-const INTERVAL = 4000;
+const INTERVAL = 4500;
 
 export default function PhotoSlideshow() {
   const [index, setIndex] = useState(0);
 
-  // Selalu ganti tiap 4 detik. Reduced-motion -> transisi instan (CSS), bukan freeze.
   useEffect(() => {
     const id = setInterval(() => {
       setIndex((value) => (value + 1) % PHOTOS.length);
@@ -30,18 +30,16 @@ export default function PhotoSlideshow() {
   }, []);
 
   return (
-    <div className="absolute inset-0">
+    <div className="absolute inset-0 overflow-hidden">
       {PHOTOS.map((src, i) => (
         <Image
           key={src}
           src={src}
           alt=""
           fill
-          sizes="(min-width: 1024px) 304px, (min-width: 640px) 60vw, 92vw"
+          sizes="(min-width: 1024px) 480px, (min-width: 640px) 60vw, 92vw"
           priority={i === 0}
-          className={`photo-img object-cover object-center transition-opacity duration-700 ease-out motion-reduce:transition-none ${
-            i === index ? "opacity-100 photo-kenburns" : "opacity-0"
-          }`}
+          className={`photo-slide ${i === index ? "is-active" : ""}`}
         />
       ))}
     </div>

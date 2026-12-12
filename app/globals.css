@@ -198,47 +198,54 @@ html.light .celestial-bg {
     radial-gradient(ellipse 80% 60% at 10% 96%, rgba(255, 200, 120, 0.2), transparent 62%);
 }
 
-.spiral-layer {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  width: min(140vmax, 1900px);
-  aspect-ratio: 1;
+/* Spiral di belakang nama hero — 60fps karena cuma rotate (compositor) */
+.hero-name-wrap {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-name-glow {
+  position: absolute;
+  left: -10%;
+  top: -26%;
+  width: 120%;
+  height: 156%;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.45;
-  background: repeating-conic-gradient(
-    from 0deg,
-    color-mix(in srgb, var(--accent) 9%, transparent) 0deg 1.2deg,
-    transparent 1.2deg 3.6deg
-  );
-  -webkit-mask-image: radial-gradient(circle, transparent 22%, #000 48%, transparent 74%);
-  mask-image: radial-gradient(circle, transparent 22%, #000 48%, transparent 74%);
-  animation: spiral-spin 60s linear infinite;
+  background:
+    radial-gradient(ellipse 58% 52% at 28% 44%, rgba(255, 200, 120, 0.18), transparent 72%),
+    repeating-conic-gradient(
+      from 0deg at 30% 46%,
+      color-mix(in srgb, var(--accent) 14%, transparent) 0deg 0.9deg,
+      transparent 0.9deg 3deg
+    );
+  -webkit-mask-image: radial-gradient(ellipse 60% 66% at 30% 46%, #000 10%, transparent 74%);
+  mask-image: radial-gradient(ellipse 60% 66% at 30% 46%, #000 10%, transparent 74%);
+  animation: hero-spiral 45s linear infinite;
   will-change: transform;
   backface-visibility: hidden;
 }
 
-@keyframes spiral-spin {
+@keyframes hero-spiral {
   from {
-    transform: translate3d(-50%, -50%, 0) rotate(0deg);
+    transform: rotate(0deg);
   }
   to {
-    transform: translate3d(-50%, -50%, 0) rotate(360deg);
+    transform: rotate(360deg);
   }
 }
 
 @media (max-width: 640px) {
-  .spiral-layer {
-    opacity: 0.28;
-    width: 150vmax;
+  .hero-name-glow {
+    left: -14%;
+    width: 126%;
+    animation-duration: 60s;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .spiral-layer {
+  .hero-name-glow {
     animation: none;
-    transform: translate3d(-50%, -50%, 0);
   }
 }
 
@@ -594,18 +601,56 @@ html.light .celestial-bg {
 
 /* ---- Photo interactions ---- */
 
-/* Grayscale -> color on hover, slight zoom */
-.photo-img {
-  filter: grayscale(1) contrast(1.05) brightness(0.85);
-  transform: scale(1.0);
-  transition:
-    filter 500ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: filter, transform;
+/* ---- Slideshow foto: crossfade + zoom, cuma transform/opacity ---- */
+.photo-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04) translate3d(0, 0, 0);
+  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+  backface-visibility: hidden;
 }
-.group:hover .photo-img {
-  filter: grayscale(0) contrast(1.02) brightness(1);
-  transform: scale(1.04);
+
+.photo-slide.is-active {
+  opacity: 1;
+  animation:
+    photo-in 1100ms cubic-bezier(0.22, 1, 0.36, 1) both,
+    photo-drift 6s ease-out 1100ms both;
+}
+
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: scale(1.12) translate3d(0, 2%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes photo-drift {
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.1) translate3d(0, -1%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-slide {
+    transition: none;
+    transform: none;
+  }
+  .photo-slide.is-active {
+    animation: none;
+    transform: none;
+  }
 }
 
 /* Scanlines & corner brackets: dimatikan — foto ditampilkan bersih */
