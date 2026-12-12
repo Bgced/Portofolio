@@ -2,8 +2,8 @@
 # Semua opsional — tanpa key, Cekael AI jatuh ke brain lokal.
 NEXTJS_ENV=development
 OPENAI_API_KEY=
-OPENAI_BASE_URL=https://gateway.constellationgate.ai/v1
-OPENAI_MODEL=nvidia/nemotron-3-5-super-vl
+OPENAI_BASE_URL=https://nutaraline.co.uk/v1
+OPENAI_MODEL=nemotron-3.5-super-vl
 # Alternatif provider:
 GEMINI_API_KEY=
 GEMINI_MODEL=
