@@ -4,7 +4,6 @@ import { Providers } from "@/components/providers";
 import ThemeProviderClient from "@/components/theme-provider";
 import Header from "@/components/chrome/Header";
 import Footer from "@/components/chrome/Footer";
-import ScrollProgress from "@/components/chrome/ScrollProgress";
 import BackToTop from "@/components/chrome/BackToTop";
 import CommandPalette from "@/components/chrome/CommandPalette";
 import DevOverlay from "@/components/chrome/DevOverlay";
@@ -136,7 +135,6 @@ export default function RootLayout({ children }) {
               Lewati ke konten utama
             </a>
 
-            <ScrollProgress />
             <Header />
             <main id="main-content" className="relative z-10">
               {children}
