@@ -42,7 +42,7 @@ export default function Projects() {
         >
           <Image
             src={`/work/${featured.id}.webp`}
-            alt={featured.title}
+            alt={`${featured.title} — screenshot`}
             width={1200}
             height={750}
             sizes="(min-width: 1024px) 1100px, 100vw"
@@ -100,15 +100,26 @@ export default function Projects() {
               rel="noopener noreferrer"
               className="group block"
             >
-              <div className="overflow-hidden rounded-[22px] border border-line-soft">
-                <Image
-                  src={`/work/${project.id}.webp`}
-                  alt={project.title}
-                  width={1200}
-                  height={750}
-                  sizes="(min-width: 1024px) 540px, 100vw"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                />
+              <div className="overflow-hidden rounded-[22px] border border-line-soft bg-surface-2">
+                {project.hasShot === false ? (
+                  <div className="flex aspect-[16/10] w-full flex-col items-center justify-center gap-2 text-center">
+                    <span className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">
+                      {project.code}
+                    </span>
+                    <span className="text-[0.86rem] text-muted">
+                      {en ? "Site is offline — no screenshot" : "Situsnya sudah offline — tanpa screenshot"}
+                    </span>
+                  </div>
+                ) : (
+                  <Image
+                    src={`/work/${project.id}.webp`}
+                    alt={`${project.title} — screenshot`}
+                    width={1200}
+                    height={750}
+                    sizes="(min-width: 1024px) 540px, 100vw"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                )}
               </div>
               <div className="mt-4 flex items-start justify-between gap-4">
                 <div>

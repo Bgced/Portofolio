@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS, PROFILE, SECTION_IDS } from "@/lib/content";
 import { useActiveSection } from "@/lib/hooks";
@@ -31,8 +32,8 @@ export default function Header() {
       <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center justify-between gap-3 px-5 sm:px-7">
         {/* nama */}
         <a href="#home" onClick={() => setOpen(false)} className="flex shrink-0 items-center gap-2.5">
-          <span className="grid h-8 w-8 place-items-center rounded-full border border-line bg-surface font-mono text-[0.64rem] font-semibold text-accent">
-            CK
+          <span className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-full border border-accent/40 bg-surface">
+            <Image src="/photos/photo-7-19e74535.webp" alt="" width={36} height={36} className="h-full w-full object-cover object-top" />
           </span>
           <span className="text-[0.95rem] font-semibold tracking-[-0.01em] text-ink">
             {PROFILE.name}
