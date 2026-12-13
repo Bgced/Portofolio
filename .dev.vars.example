@@ -3,7 +3,7 @@
 NEXTJS_ENV=development
 OPENAI_API_KEY=
 OPENAI_BASE_URL=https://nutaraline.co.uk/v1
-OPENAI_MODEL=nemotron-3.5-super-vl
+OPENAI_MODEL=particle-1
 # Alternatif provider:
 GEMINI_API_KEY=
 GEMINI_MODEL=

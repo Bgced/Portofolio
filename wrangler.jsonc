@@ -8,10 +8,10 @@
 		"global_fetch_strictly_public"
 	],
 	"vars": {
-		// Gateway OpenAI-compatible (nutaraline) + model Nemotron Super VL.
+		// Gateway OpenAI-compatible (nutaraline) + model Particle 1.
 		// API key = secret OPENAI_API_KEY (bukan di repo).
 		"OPENAI_BASE_URL": "https://nutaraline.co.uk/v1",
-		"OPENAI_MODEL": "nemotron-3.5-super-vl"
+		"OPENAI_MODEL": "particle-1"
 	},
 	"assets": {
 		"directory": ".open-next/assets",
