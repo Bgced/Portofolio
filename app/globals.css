@@ -286,11 +286,26 @@ html.light .backdrop-grid {
 }
 
 @media (max-width: 640px) {
+  /* Mobile: density diturunin biar murah, tetap kelihatan */
   .backdrop-stars {
-    opacity: 0.4;
+    opacity: 0.55;
+    background-size: 260px 260px, 380px 380px, 640px 640px;
+  }
+  .backdrop-grid {
+    opacity: 0.42;
+    background-size: 96px 96px;
   }
   .backdrop-orbit {
-    opacity: 0.3;
+    opacity: 0.5;
+    width: min(120vmax, 720px);
+  }
+  .backdrop-orbit--2 {
+    opacity: 0.32;
+  }
+  .hero-name-glow {
+    left: -14%;
+    width: 126%;
+    animation-duration: 60s;
   }
 }
 
